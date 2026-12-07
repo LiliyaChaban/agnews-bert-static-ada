@@ -1,0 +1,22 @@
+# raw data, caches and model weights are downloaded by the scripts, never committed
+data/ag_news/
+data/test_locked/
+data/hf_cache/
+data/tokenizer/
+*.safetensors
+*.pt
+*.pth
+*.ckpt
+# run outputs and caches
+runs/
+onbellek/
+colab/*.zip
+env/.venv*/
+env/python-uv/
+env/ta_cache/
+rakip/transformers/
+__pycache__/
+*.pyc
+# secrets
+kaggle.json
+.env

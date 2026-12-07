@@ -1,0 +1,69 @@
+{
+  "_aciklama": "ÖN-KAYIT (deney-yurutucu, 2026-10-15, K4b tur 1; kart hipotezler/H01.md sha256 642cbda6… mtime 11:04 < bu dosya < kuyruk satırları < ilk koşum). H01 adım (a): baseline s0 ckpt'ine karşı train_fit'in sınıf-katmanlı %10'unda (data/splits/ag_news_train_ada10_kaynak_seed2026.json, 11 400 = 2 850/sınıf) TextFooler ADA üretimi. Ana metrik ada_uretim_asr (eğitim örneklerinde ASR; kart beklentisi 0.60–0.92). Aşama 1'deki k3ckpt_dogrula ve bolme_esdegerlik satırları ana metriği taşımaz → kapıya rc ile bağlıdır (tutmazsa rc=2 → İHLAL). Kart DUR (bütçe) kuralı aşama 2'de iki kez uygulanır: betik --butce-dur 1 ile rc=3 döner VE aşağıdaki ada_uretim_projeksiyon_tek_sa ≤ 4.5 kuralı; tetiklenirse tam üretim başlamaz, kart kapanmaz, H01b (%5) yazılır. Koşum sonrası DEĞİŞTİRİLMEZ (düzeltme: tur1-h01u-v2).",
+  "metrik": "ada_uretim_asr",
+  "yon": "max",
+  "asama": {
+    "1": {
+      "aciklama": "DUMAN: s0 ckpt kökeni/val acc (rc); bölme eşdeğerliği (rc; karar dosyası); üretim kod yolu 50 kaynak (ilk 50 = 12–13/sınıf), --bol otomatik, kalıcı kayıt dizini + devam.",
+      "kurallar": [
+        {"tur": "sonlu"},
+        {"tur": "min_kosum", "n": 1},
+        {"tur": "aralik", "varyant": "H01_ada10_uretim_duman", "alt": 0.30, "ust": 1.0,
+         "kaynak": "Mekanik: K3 val ASR 0.81–0.85 (s0 0.842); n=50'de 0.30 altı = saldırı eğitim örneklerinde çalışmıyor (yanlış ckpt/etiket/USE). Kart beklentisi değil."},
+        {"tur": "ikincil_aralik", "metrik": "ada_uretim_n_kaynak", "alt": 50, "ust": 50},
+        {"tur": "ikincil_aralik", "metrik": "ada_etiket_ozgun_ok", "alt": 1, "ust": 1, "kaynak": "H01 kartı: yalnız SuccessfulAttackResult, etiket = özgün doğru etiket"},
+        {"tur": "ikincil_aralik", "metrik": "ada_metin_farkli_ok", "alt": 1, "ust": 1},
+        {"tur": "ikincil_aralik", "metrik": "ada_kaynak_denetim_ok", "alt": 1, "ust": 1, "kaynak": "H01 kartı uygulama notu 1: kaynak ⊂ train_fit, ∩ val = ∅, ∩ saldırı alt kümesi = ∅, sha256"},
+        {"tur": "ikincil_aralik", "metrik": "ada_val_kesisim", "alt": 0, "ust": 0},
+        {"tur": "ikincil_aralik", "metrik": "ada_uretim_temiz_acc", "alt": 0.85, "ust": 1.0,
+         "kaynak": "s0 val acc 0.951 (K3); eğitimde görülen train_fit örneklerinde temiz acc ≥ val beklenir; 0.85 altı = yanlış ckpt/etiket hizası"},
+        {"tur": "ikincil_aralik", "metrik": "m4_testsiz", "alt": 1, "ust": 1}
+      ]
+    },
+    "2": {
+      "aciklama": "ÖN-UÇUŞ: 200 kaynak (ilk 200 = 50/sınıf), TEK SÜREÇ (kartın DUR ölçütü tek süreç süresidir); s/örnek → 11 400 projeksiyonu; ASR_train kart aralığında mı.",
+      "kurallar": [
+        {"tur": "sonlu"},
+        {"tur": "min_kosum", "n": 1},
+        {"tur": "aralik", "varyant": "H01_ada10_uretim_onucus", "alt": 0.60, "ust": 0.92,
+         "kaynak": "H01 kartı uygulama notu 3: 'üretim ASR_train 0.60–0.92'. Dayanak: K3 val ASR 0.81–0.85; eğitim örneklerinde güven yüksek → biraz düşük olabilir (kart Bütçe satırı)."},
+        {"tur": "ikincil_aralik", "metrik": "ada_uretim_projeksiyon_tek_sa", "alt": 0.0, "ust": 4.5,
+         "kaynak": "H01 kartı Öldürme kuralı DUR (bütçe): 'ön-uçuşta ölçülen üretim süresi 11 400 örnek için tek süreçte > 4.5 sa' → tam üretim başlamaz, H01b (%5)."},
+        {"tur": "ikincil_aralik", "metrik": "ada_dur_butce", "alt": 0, "ust": 0, "kaynak": "aynı kural (betik bayrağı)"},
+        {"tur": "ikincil_aralik", "metrik": "ada_uretim_bolme", "alt": 1, "ust": 1, "kaynak": "kart DUR ölçütü tek süreç süresidir → ön-uçuş tek süreçte ölçülür"},
+        {"tur": "ikincil_aralik", "metrik": "ada_uretim_n_kaynak", "alt": 200, "ust": 200},
+        {"tur": "ikincil_aralik", "metrik": "ada_etiket_ozgun_ok", "alt": 1, "ust": 1},
+        {"tur": "ikincil_aralik", "metrik": "ada_metin_farkli_ok", "alt": 1, "ust": 1},
+        {"tur": "ikincil_aralik", "metrik": "ada_kaynak_denetim_ok", "alt": 1, "ust": 1},
+        {"tur": "ikincil_aralik", "metrik": "ada_uretim_temiz_acc", "alt": 0.85, "ust": 1.0},
+        {"tur": "ikincil_aralik", "metrik": "ada_uretim_pert_kelime_pct", "alt": 5.0, "ust": 45.0, "kaynak": "K3 val 24–26%; Jin'20 T3 22.0%"},
+        {"tur": "ikincil_aralik", "metrik": "ada_uretim_sorgu_ort", "alt": 30, "ust": 3000, "kaynak": "K3 val sorgu ort 313–333; Jin'20 T3 357"},
+        {"tur": "ikincil_aralik", "metrik": "ada_sinif_pay_min", "alt": 0.10, "ust": 0.25,
+         "kaynak": "mekanik: 4 dengeli kaynak sınıfı; K3 sınıf AuA 0.08–0.24 → eklenen payları ~0.22–0.27; bir sınıfın %10 altına düşmesi = sınıf/etiket hatası"},
+        {"tur": "ikincil_aralik", "metrik": "ada_sinif_pay_maks", "alt": 0.25, "ust": 0.40},
+        {"tur": "ikincil_aralik", "metrik": "m4_testsiz", "alt": 1, "ust": 1}
+      ]
+    },
+    "3": {
+      "aciklama": "TAM üretim: 11 400 kaynak, --bol otomatik (eşdeğerlik geçtiyse 2 süreç), devam edebilir. Çıktı varyantlar/H01_ada10/ada_ornekleri.jsonl (+ ada_meta.json, sha256). Kuyruk sonra kapı koşmaz; şef elle koşar.",
+      "kurallar": [
+        {"tur": "sonlu"},
+        {"tur": "min_kosum", "n": 1},
+        {"tur": "aralik", "varyant": "H01_ada10_uretim", "alt": 0.60, "ust": 0.92, "kaynak": "H01 kartı uygulama notu 3 (ASR_train 0.60–0.92)"},
+        {"tur": "ikincil_aralik", "metrik": "ada_uretim_n_kaynak", "alt": 11400, "ust": 11400},
+        {"tur": "ikincil_aralik", "metrik": "ada_n_eklenen", "alt": 6500, "ust": 10500,
+         "kaynak": "ASR_train 0.60–0.92 × saldırılan (11 400 − atlanan; train acc ≥ 0.95 → atlanan ≤ ~600) → ≈ 6 500–10 490"},
+        {"tur": "ikincil_aralik", "metrik": "ada_etiket_ozgun_ok", "alt": 1, "ust": 1},
+        {"tur": "ikincil_aralik", "metrik": "ada_metin_farkli_ok", "alt": 1, "ust": 1},
+        {"tur": "ikincil_aralik", "metrik": "ada_kaynak_denetim_ok", "alt": 1, "ust": 1},
+        {"tur": "ikincil_aralik", "metrik": "ada_val_kesisim", "alt": 0, "ust": 0},
+        {"tur": "ikincil_aralik", "metrik": "ada_uretim_temiz_acc", "alt": 0.85, "ust": 1.0},
+        {"tur": "ikincil_aralik", "metrik": "ada_sinif_pay_min", "alt": 0.10, "ust": 0.25},
+        {"tur": "ikincil_aralik", "metrik": "ada_sinif_pay_maks", "alt": 0.25, "ust": 0.40},
+        {"tur": "ikincil_aralik", "metrik": "ada_uretim_sure_sn", "alt": 600, "ust": 19800,
+         "kaynak": "kart üretim 3.2–4.0 sa tek süreç (2 GPU ~0.6×); 5.5 sa (zaman sınırı) üstü = teşhis"},
+        {"tur": "ikincil_aralik", "metrik": "m4_testsiz", "alt": 1, "ust": 1}
+      ]
+    }
+  }
+}

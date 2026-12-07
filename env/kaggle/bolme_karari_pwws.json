@@ -1,0 +1,15 @@
+{
+ "gecerli": true,
+ "run_id": "20261106-210623_pwws_bolme_esdegerlik_s0",
+ "kaynak_run": "20261014-175107_baseline_s0",
+ "n": 20,
+ "tarif": "pwws",
+ "tek_bol_ayni": true,
+ "ayni_n": 20,
+ "dongu_orani_bol_tek": 0.567,
+ "hiz_esik": 0.9,
+ "n_gpu": 2,
+ "cihaz": "cuda",
+ "tarih": "2026-11-06T21:07:37",
+ "aciklama": "PWWS 2 süreç eşdeğer ve hızlı → --bol otomatik = 2"
+}

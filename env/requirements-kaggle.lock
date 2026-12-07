@@ -1,0 +1,30 @@
+# K3 Kaggle pinleri — scripts/kaggle_k3.py ortam bu dosyayı kurar (pip install -c <imaj-kısıtları> -r bu_dosya).
+# Sürümler yerel .venv-cpu'da (Python 3.13, aynı minör sürüm) BİRLİKTE çözülüp duman testinden geçti (env/requirements.lock).
+# KISITLANANLAR (Kaggle imajındaki hâli korunur; CUDA eşleşmesi bozulmasın): torch, torchvision, torchaudio,
+#   tensorflow, keras, tf-keras(varsa), numpy, protobuf, jax, jaxlib → kaggle_k3.py imajın pip freeze'inden üretir.
+# Kurulmayan/ayrı kurulan: textattack==0.3.10 (--no-deps, aşağıda değil), editdistance==0.8.1 (cp313 tekerleği yok;
+#   kaynaktan derleme denenir, olmazsa saldiri_degerlendir.py dolgusu — rakip/YAMALAR.md Y3).
+# Kurulum sonrası tam döküm: env/kaggle/pip-freeze-kaggle.txt (Kaggle çıktısı zip'inde gelir).
+transformers==4.57.6
+tokenizers==0.22.2
+huggingface-hub==0.36.2
+safetensors==0.8.0
+accelerate==1.15.0
+datasets==5.0.1
+evaluate==0.4.6
+tensorflow-hub==0.16.1
+nltk==3.10.3
+flair==0.15.1
+bert-score==0.3.13
+lru-dict==1.4.1
+lemminflect==0.2.3
+language-tool-python==3.4.0
+terminaltables==3.1.10
+word2number==1.1
+num2words==0.5.14
+more-itertools==11.2.0
+pinyin==0.4.0
+jieba==0.42.1
+OpenHowNet==2.0
+scikit-learn
+pyarrow

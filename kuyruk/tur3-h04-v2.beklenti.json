@@ -1,0 +1,225 @@
+{
+  "_aciklama": "ÖN-KAYIT (deney-yurutucu, 2026-11-05, K4a ek kart H04; kart hipotezler/H04.md ve SIRALAMA-ek-H04.md, ön-kayıt hipotezler/ONKAYIT-H04.sha256 — bafcff51…/35c53f82…; kart mtime 2026-11-05 00:43:19, bu dosya ondan SONRA ve kuyruktan ÖNCE yazıldı). TEST-SONRASI, YALNIZ VAL, keşif niteliğinde mekanizma kontrolü; seçim adayı değil. H04 = H01'in tek-değişken ablasyonu: eğitim kümesi = train_fit (114 000) + 9 386 satır; satırlar H01 ADA ile aynı kaynak/sıra/özgün etiket/k_i, metin E1 (TF tarifinin TA 0.3.10 dönüşüm+kısıtları, konum ve aday tekdüze rastgele, MODEL SORGUSUZ) ile YEREL CPU'da üretildi (varyantlar/H04_rastgele_ikame/ada_ornekleri.jsonl; sha ada_meta.json'da; ws_kod.zip içinde). Eğitim betiği varyantlar/H01_ada10/kos.py DEĞİŞMEDEN, yalnız --ada-dosya (kart §A, Uygulama notu 2). Ebeveyn = K3 baseline (aynı seed); kıyas kolu H01 — ikisi de YENİDEN KOŞULMAZ, değerleri scripts/h04_karar.py mevcut kayıtlardan alır (kart §F.4). Kart aşama 0 (üretim) yerelde koştu ve kapısı (sorgu=0, eşleşme ≥ 0.98, eksik ≤ %5, özgün/H01-aynı ≤ %1, sha ≠ H01) uret_rastgele.py + denetim.py ada ile uygulanır; aşama 0'ın kandırma-oranı kuralı ([0.03, 0.40]) GPU gerektirdiği için burada aşama 1 satırı h04_kandirma'dır (kandirma.py aralık dışında rc=2). Kart aşama 2 öngörmez (Uygulama notu 5: aşama 0 → 1 → 3): eğitim betiği tam ölçekte tur1-h01'de 3 seed doğrulandı, değişen yalnız veri; veri yolu aşama 1'deki plasebo denetimiyle (eğitim dosyası sha'sı H04 satırlarıyla yeniden kurulana EŞİT ve H01 satırlarıyla kurulandan FARKLI) sınanır. Satır başına rc kapısı olan (ana metrik taşımayan) satırlar: h04_ada_denetim, h04_kandirma, pwws_bolme_esdegerlik, pwws_H04_rastgele_ikame_duman, h04_plasebo_denetim — rc≠0 → mekanik İHLAL. farkli_seedler_farkli aşama 1'de KULLANILMADI: TF 20 örnekte iki duman modelinin AuA'sının eşit çıkması hata değildir (n=20'de P≈%15; tur2-pwws gerekçesi); seed bağlama aynı kos.py ile tur1-h01'de doğrulandı. Yön kuralı (yon_vs) YOK: kart bir mekanizma kontrolüdür, Δ4'ün her işareti ön-kayıtlı bir sınıfa düşer (K1-0 … K4); yalnız İNCELE (KIRMIZI) eşikleri durdurur. Aşama 3 son aşamadır: kuyruk kapı koşmaz, şef beklenti_kontrol --asama 3 + scripts/h04_karar.py koşar. Kümülatif bütçe DUR'u (kart §F.5, 6.5 sa) K3_SON_TARIH ile uygulanır (defter hücresi 0: oturum başı + 6.5 sa; rakip_kos --tahmini-dk × 1.15 sığmıyorsa rc=75). Koşum sonrası DEĞİŞTİRİLMEZ (düzeltme: tur3-h04-v2).",
+  "metrik": "val_aua_textfooler",
+  "yon": "max",
+  "asama": {
+    "1": {
+      "aciklama": "DUMAN (oturum E makinesi): ADA denetimi (CPU); TF bölme eşdeğerliği (B s0, 50; tek süreç K3'ü üretmezse rc=2); B s0 kandırma oranı (H04 ve H01 metinleri, ileri geçiş); H04 duman s0 (ckpt saklanır) ve s1: train 4 096 + orantılı ADA (round(9386·4096/114000) = 337), val 1 000, 1 epoch, TF 20 (--saldiri-bol otomatik); PWWS tek↔2 süreç eşdeğerliği (B s0, 20); PWWS duman 10 örnek (H04 duman s0 modeli, pwws_kos.py yolu, transfer B s0); plasebo denetimi (2 duman koşumu).",
+      "kurallar": [
+        {
+          "tur": "sonlu"
+        },
+        {
+          "tur": "min_kosum",
+          "n": 3
+        },
+        {
+          "tur": "ikincil_aralik",
+          "metrik": "esd_tek_k3_ayni",
+          "alt": 1,
+          "ust": 1,
+          "kaynak": "Kullanıcı kararı 2026-10-15 (eşdeğerlik testi; tur1-h01, tur2-h03 ile aynı)"
+        },
+        {
+          "tur": "aralik",
+          "varyant": "H04_rastgele_ikame_duman",
+          "alt": 0.0,
+          "ust": 0.7,
+          "kaynak": "mekanik: tur1-h01 duman H01 AuA@20 0.30/0.25, K3 duman 0.20/0.35 (4096/1000, 1 ep); 0.70 üstü = saldırı çalışmıyor"
+        },
+        {
+          "tur": "ikincil_aralik",
+          "metrik": "val_accuracy",
+          "alt": 0.4,
+          "ust": 1.0,
+          "kaynak": "k3-baseline.beklenti.json aşama 1 (şans 0.25 + ~11 SE); tur1-h01 duman 0.91"
+        },
+        {
+          "tur": "ikincil_aralik",
+          "metrik": "kayip_dustu",
+          "alt": 1,
+          "ust": 1
+        },
+        {
+          "tur": "ikincil_aralik",
+          "metrik": "saldiri_tamam",
+          "alt": 1,
+          "ust": 1
+        },
+        {
+          "tur": "ikincil_aralik",
+          "metrik": "m4_testsiz",
+          "alt": 1,
+          "ust": 1,
+          "kaynak": "kart §F.4 / §G: test yok"
+        },
+        {
+          "tur": "ikincil_aralik",
+          "metrik": "kopru_uyum_fark",
+          "alt": 0.0,
+          "ust": 0.002,
+          "kaynak": "k3-baseline.beklenti.json aşama 1"
+        },
+        {
+          "tur": "ikincil_aralik",
+          "metrik": "saldiri_temiz_uyum",
+          "alt": 0.99,
+          "ust": 1.0,
+          "kaynak": "Y4/Y5 sayısal rejimi"
+        },
+        {
+          "tur": "ikincil_aralik",
+          "metrik": "n_train_ozgun",
+          "alt": 4096,
+          "ust": 4096
+        },
+        {
+          "tur": "ikincil_aralik",
+          "metrik": "ada_n_eklenen",
+          "alt": 337,
+          "ust": 337,
+          "kaynak": "kos.py --ada-orantili: round(9 386 × 4 096 / 114 000) = 337"
+        },
+        {
+          "tur": "ikincil_aralik",
+          "metrik": "ada_n_dosya",
+          "alt": 9386,
+          "ust": 9386,
+          "kaynak": "kart §A: 9 386 satır"
+        },
+        {
+          "tur": "ikincil_aralik",
+          "metrik": "egitim_sure_sn",
+          "alt": 5,
+          "ust": 900,
+          "kaynak": "k3-baseline.beklenti.json aşama 1; tur1-h01 duman 65–68 s"
+        }
+      ]
+    },
+    "3": {
+      "aciklama": "TAM: seed 0,1,2 × (114 000 + 9 386 H04 satırı, 3 epoch, en iyi epoch val) + TF 1 000 (uyarlamalı, kendi modeli; --saldiri-bol otomatik). Mekanizma sınıfı (K0–K5) scripts/h04_karar.py'nindir (kart §C + §F); burada kartın aşama-3 beklenti aralıkları ve İNCELE (KIRMIZI) tavanları.",
+      "kurallar": [
+        {
+          "tur": "sonlu"
+        },
+        {
+          "tur": "min_kosum",
+          "n": 3,
+          "kaynak": "kart §F.5: n < 3 → sınıf K0"
+        },
+        {
+          "tur": "farkli_seedler_farkli"
+        },
+        {
+          "tur": "aralik",
+          "varyant": "H04_rastgele_ikame",
+          "alt": 0.14,
+          "ust": 0.5,
+          "kaynak": "kart Uygulama notu 5: aşama 3 val_aua ∈ [0.14, 0.50] (B 0.158 … H01 0.442 + pay). Alt ucun ihlali hata değil, K1-0 bölgesidir; tahlilci + h04_karar.py karar verir"
+        },
+        {
+          "tur": "ikincil_aralik",
+          "metrik": "val_aua_textfooler",
+          "alt": 0.0,
+          "ust": 0.6,
+          "kaynak": "kart görülmemiş kadar iyi eşiği: mutlak AuA > 0.60 → İNCELE"
+        },
+        {
+          "tur": "ikincil_aralik",
+          "metrik": "delta_aua_vs_ebeveyn",
+          "alt": -1.0,
+          "ust": 0.35,
+          "kaynak": "kart görülmemiş kadar iyi eşiği: Δ4 > +35 puan → İNCELE (Hauser 2021 DA AG ≈ +31)"
+        },
+        {
+          "tur": "ikincil_aralik",
+          "metrik": "val_accuracy",
+          "alt": 0.94,
+          "ust": 0.956,
+          "kaynak": "kart Uygulama notu 5 [0.940, 0.956]; üst = İNCELE (val_acc > 0.956); alt = §F.6 bedel bayrağı"
+        },
+        {
+          "tur": "ikincil_aralik",
+          "metrik": "delta_acc_vs_ebeveyn",
+          "alt": -1.0,
+          "ust": 0.008,
+          "kaynak": "kart: Δval_acc > +0.8 puan → İNCELE; < −1.0 → bedel bayrağı"
+        },
+        {
+          "tur": "ikincil_aralik",
+          "metrik": "egitim_sure_orani_vs_ebeveyn",
+          "alt": 0.5,
+          "ust": 1.3,
+          "kaynak": "kart §F.6: > 1.15 not düşülür (DUR değil; h04_karar.py notu); 1.30 üstü mekanik (H01 1.046)"
+        },
+        {
+          "tur": "ikincil_aralik",
+          "metrik": "n_train_ozgun",
+          "alt": 114000,
+          "ust": 114000
+        },
+        {
+          "tur": "ikincil_aralik",
+          "metrik": "ada_n_eklenen",
+          "alt": 9386,
+          "ust": 9386,
+          "kaynak": "kart §A"
+        },
+        {
+          "tur": "ikincil_aralik",
+          "metrik": "saldiri_n",
+          "alt": 1000,
+          "ust": 1000
+        },
+        {
+          "tur": "ikincil_aralik",
+          "metrik": "saldiri_temiz_uyum",
+          "alt": 0.99,
+          "ust": 1.0
+        },
+        {
+          "tur": "ikincil_aralik",
+          "metrik": "kopru_uyum_fark",
+          "alt": 0.0,
+          "ust": 0.0017,
+          "kaynak": "tur1-h01.beklenti.json aşama 3"
+        },
+        {
+          "tur": "ikincil_aralik",
+          "metrik": "m4_testsiz",
+          "alt": 1,
+          "ust": 1
+        },
+        {
+          "tur": "ikincil_aralik",
+          "metrik": "kayip_dustu",
+          "alt": 1,
+          "ust": 1
+        },
+        {
+          "tur": "ikincil_aralik",
+          "metrik": "val_pert_kelime_pct",
+          "alt": 5.0,
+          "ust": 45.0,
+          "kaynak": "Jin'20 T3 22.0%; K3 24–26%; H01 tur 1"
+        },
+        {
+          "tur": "ikincil_aralik",
+          "metrik": "saldiri_sure_sn",
+          "alt": 60,
+          "ust": 10800,
+          "kaynak": "k3-baseline.beklenti.json aşama 3"
+        },
+        {
+          "tur": "ikincil_aralik",
+          "metrik": "gpu_tepe_bellek_mib_gpu0",
+          "alt": 500,
+          "ust": 15000,
+          "kaynak": "T4 15 360 MiB"
+        }
+      ]
+    }
+  },
+  "_v2_notu": "v2 (şef, 2026-11-06, kullanıcı onayı): tur3-h04 aşama 1'de h04_kandirma rc=2 verdi (B s0 kandırma oranı 0.0099 < 0.03; teşhis sonuclar/beklenti-ihlali-tur3-h04.md: dosya/uygulama/ölçüm hataları elendi, gerçek etki). Aralık [0.03, 0.40] DEĞİŞMEDİ; ihlal kayıtlıdır ve raporlanır. Tek değişiklik: kart §E.4 ('yalnız tanı') ve kill satırının DUR listesine uygun olarak h04_kandirma satırı --yalniz-tani 1 ile koşar (sonucu ve kandirma_beklenti_ok bayrağını yazar, kuyruğu durdurmaz). Diğer tüm kurallar ve eşikler tur3-h04 ile birebir aynıdır. Satırlar duman aşamasından yeniden koşar.",
+  "_onceki_kuyruk": "tur3-h04"
+}

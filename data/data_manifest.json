@@ -1,0 +1,286 @@
+{
+ "olusturma": "2026-10-14T17:45:31+0300",
+ "kaynak": {
+  "hf_repo": "fancyzhx/ag_news",
+  "hf_revizyon": "eb185aade064a813bc0b7f42de02595523103ca4",
+  "dosyalar": {
+   "train": {
+    "yol": "data/ag_news/data/train-00000-of-00001.parquet",
+    "bytes": 18585438,
+    "sha256": "fc508d6d9868594e3da960a8cfeb63ab5a4746598b93428c224397080c1f52ee"
+   },
+   "test": {
+    "yol": "data/test_locked/ag_news/data/test-00000-of-00001.parquet",
+    "bytes": 1234829,
+    "sha256": "71de87ec66bc5737752a2502204dfa6d7fe9856ade3ea444dc6317789a4f13fb"
+   },
+   "tokenizer": {
+    "yol": "data/tokenizer/bert-base-uncased/tokenizer.json",
+    "bytes": 466062,
+    "sha256": "ce64fce797c24f68df90b40a3f74f579b336a493db14bd583fd520ea0d8c9a98"
+   }
+  },
+  "resmi_sha256_hf_lfs": {
+   "train": "fc508d6d9868594e3da960a8cfeb63ab5a4746598b93428c224397080c1f52ee",
+   "test": "71de87ec66bc5737752a2502204dfa6d7fe9856ade3ea444dc6317789a4f13fb"
+  },
+  "komutlar": [
+   "HF_HOME=data/hf_cache env/.venv-veri/Scripts/python.exe -I scripts/veri_indir.py --ws . --tokenizer",
+   "env/.venv-veri/Scripts/python.exe -I scripts/veri_analiz.py --ws . --seed 2026 --val-per-class 1500",
+   "env/.venv-veri/Scripts/python.exe -I scripts/veri_dogrula.py --ws . --yeniden-uret"
+  ]
+ },
+ "sema": {
+  "train": "text: string; label: int64; -- schema metadata --; huggingface: '{\"info\": {\"features\": {\"text\": {\"dtype\": \"string\", \"_type\":' + 100",
+  "test": "text: string; label: int64; -- schema metadata --; huggingface: '{\"info\": {\"features\": {\"text\": {\"dtype\": \"string\", \"_type\":' + 100"
+ },
+ "sayilar": {
+  "train_resmi": 120000,
+  "test_resmi": 7600
+ },
+ "bos_metin": {
+  "train": 0,
+  "test": 0
+ },
+ "etiket_kumesi": {
+  "train": [
+   0,
+   1,
+   2,
+   3
+  ],
+  "test": [
+   0,
+   1,
+   2,
+   3
+  ]
+ },
+ "split": {
+  "veri": "fancyzhx/ag_news@eb185aade064a813bc0b7f42de02595523103ca4 (HF train split satır indisleri, 0-tabanlı)",
+  "yontem": "sinif-katmanli; numpy.random.default_rng(seed) ile sinif 0,1,2,3 sirasiyla rng.permutation(sinif_indisleri)[:val_per_class] -> val; kalan -> train",
+  "seed": 2026,
+  "val_per_class": 1500,
+  "oran_val": 0.05,
+  "n_train": 114000,
+  "n_val": 6000,
+  "train_idx_sha256": "6cf5f453b24b13a4c6825d45d62d6e0660f4ad4fd3ace7f17ee403610096d4d4",
+  "val_idx_sha256": "a38ab134ecbb0e2f7547969d81a0a0163d6bd9514bc5c8da4c1fa343f5d52f0a",
+  "hash_tanimi": "sha256(ascii(','.join(str(i) for i in sorted(idx))))",
+  "numpy": "2.5.4",
+  "dosya": "data/splits/ag_news_seed2026.json",
+  "dosya_sha256": "c7127513fade30f2a518aabbf81641f88fcf47b6076860af8348d78f62826a7e"
+ },
+ "dagilim": {
+  "train_resmi_120k": {
+   "sinif": {
+    "0 World": 30000,
+    "1 Sports": 30000,
+    "2 Business": 30000,
+    "3 Sci/Tech": 30000
+   },
+   "dengesizlik_orani_max_min": 1.0
+  },
+  "train_fit": {
+   "sinif": {
+    "0 World": 28500,
+    "1 Sports": 28500,
+    "2 Business": 28500,
+    "3 Sci/Tech": 28500
+   },
+   "dengesizlik_orani_max_min": 1.0
+  },
+  "val": {
+   "sinif": {
+    "0 World": 1500,
+    "1 Sports": 1500,
+    "2 Business": 1500,
+    "3 Sci/Tech": 1500
+   },
+   "dengesizlik_orani_max_min": 1.0
+  },
+  "test": {
+   "sinif": {
+    "0 World": 1900,
+    "1 Sports": 1900,
+    "2 Business": 1900,
+    "3 Sci/Tech": 1900
+   },
+   "dengesizlik_orani_max_min": 1.0
+  }
+ },
+ "uzunluk": {
+  "train_resmi_120k": {
+   "kelime": {
+    "min": 8,
+    "ort": 37.85,
+    "medyan": 37.0,
+    "p95": 53.0,
+    "p99": 70.0,
+    "max": 177
+   },
+   "karakter": {
+    "min": 100,
+    "ort": 236.48,
+    "medyan": 232.0,
+    "p95": 343.0,
+    "p99": 464.0,
+    "max": 1012
+   },
+   "bert_token_ozel_dahil": {
+    "min": 15,
+    "ort": 53.17,
+    "medyan": 51.0,
+    "p95": 82.0,
+    "p99": 124.0,
+    "max": 379
+   },
+   "kesilen_ornek_>128": 915,
+   "kesme_orani_>128": 0.007625,
+   "kesilen_>64": 18303,
+   "kesme_orani_>64": 0.152525
+  },
+  "train_fit": {
+   "kesilen_ornek_>128": 873,
+   "kesme_orani_>128": 0.007658,
+   "bert_token_ozel_dahil": {
+    "min": 15,
+    "ort": 53.16,
+    "medyan": 51.0,
+    "p95": 81.0,
+    "p99": 124.0,
+    "max": 379
+   }
+  },
+  "val": {
+   "kesilen_ornek_>128": 42,
+   "kesme_orani_>128": 0.007,
+   "bert_token_ozel_dahil": {
+    "min": 19,
+    "ort": 53.35,
+    "medyan": 51.0,
+    "p95": 83.0,
+    "p99": 125.0,
+    "max": 261
+   }
+  },
+  "test": {
+   "kelime": {
+    "min": 11,
+    "ort": 37.72,
+    "medyan": 37.0,
+    "p95": 52.0,
+    "p99": 69.0,
+    "max": 137
+   },
+   "karakter": {
+    "min": 100,
+    "ort": 235.3,
+    "medyan": 231.0,
+    "p95": 336.0,
+    "p99": 445.02000000000044,
+    "max": 892
+   },
+   "bert_token_ozel_dahil": {
+    "min": 18,
+    "ort": 52.75,
+    "medyan": 50.0,
+    "p95": 79.0,
+    "p99": 122.0,
+    "max": 277
+   },
+   "kesilen_ornek_>128": 51,
+   "kesme_orani_>128": 0.006711,
+   "kesilen_>64": 1153,
+   "kesme_orani_>64": 0.151711
+  },
+  "tokenizer": "google-bert/bert-base-uncased@86b5e0934494bd15c9632b12f734a8a67f723594 tokenizer.json ([CLS]/[SEP] dahil, kesmesiz)"
+ },
+ "sizinti": {
+  "ic_kopya_tam": {
+   "train": {
+    "kopya_grubu": 143,
+    "fazladan_ornek": 143,
+    "etiket_catisan_grup": 22
+   },
+   "val": {
+    "kopya_grubu": 0,
+    "fazladan_ornek": 0,
+    "etiket_catisan_grup": 0
+   },
+   "test": {
+    "kopya_grubu": 0,
+    "fazladan_ornek": 0,
+    "etiket_catisan_grup": 0
+   }
+  },
+  "tam_eslesme": {
+   "test_x_trainfit": {
+    "A_tarafinda_cakisan_ornek": 10,
+    "cift": 10,
+    "etiket_catisan_grup": 0
+   },
+   "test_x_val": {
+    "A_tarafinda_cakisan_ornek": 0,
+    "cift": 0,
+    "etiket_catisan_grup": 0
+   },
+   "val_x_trainfit": {
+    "A_tarafinda_cakisan_ornek": 8,
+    "cift": 8,
+    "etiket_catisan_grup": 0
+   },
+   "test_x_train120k": {
+    "A_tarafinda_cakisan_ornek": 10,
+    "cift": 10,
+    "etiket_catisan_grup": 0
+   }
+  },
+  "onek_ilk10_kelime_test_x_train120k": 267,
+  "yakin_kopya": {
+   "yontem": "MinHash-LSH kelime-3gram (norm: lowercase, alfanumerik-disi->bosluk), 128 perm, 16x8 bant, aday ciftler tam Jaccard ile dogrulandi, esik 0.9",
+   "lsh_aday_cift": 1712,
+   "dogrulanmis_cift": 90,
+   "max_bucket": 13,
+   "test_x_trainfit": {
+    "A_tarafinda_J>=0.9_ornek": 47,
+    "bunlardan_tam_eslesmesi_olmayan": 37,
+    "tam_eslesip_J<0.9_kalan": 0,
+    "etiket_farkli_komsulu_ornek": 3
+   },
+   "test_x_val": {
+    "A_tarafinda_J>=0.9_ornek": 3,
+    "bunlardan_tam_eslesmesi_olmayan": 3,
+    "tam_eslesip_J<0.9_kalan": 0,
+    "etiket_farkli_komsulu_ornek": 0
+   },
+   "val_x_trainfit": {
+    "A_tarafinda_J>=0.9_ornek": 38,
+    "bunlardan_tam_eslesmesi_olmayan": 30,
+    "tam_eslesip_J<0.9_kalan": 0,
+    "etiket_farkli_komsulu_ornek": 2
+   },
+   "test_x_train120k": {
+    "A_tarafinda_J>=0.9_ornek": 50,
+    "bunlardan_tam_eslesmesi_olmayan": 40,
+    "tam_eslesip_J<0.9_kalan": 0,
+    "etiket_farkli_komsulu_ornek": 3
+   }
+  },
+  "temiz_test": {
+   "tanim": "train(120k = train_fit + val) ile tam eslesme (lowercase+bosluk) VEYA yakin kopya (J>=0.9) olmayan test indisleri",
+   "n_temiz": 7550,
+   "n_cikarilan": 50,
+   "temiz_idx_sha256": "6cf6f5d86f2cad8723a869717bbf4638749ccc2b9495fc45c8b55c48b0bfb028",
+   "temiz_dagilim": {
+    "0 World": 1887,
+    "1 Sports": 1894,
+    "2 Business": 1883,
+    "3 Sci/Tech": 1886
+   },
+   "dosya": "data/splits/ag_news_test_temiz_idx.json",
+   "dosya_sha256": "bb66a92b2885ef1e24903d21d87b4cdd939c0cdd44214a30c89ef3ef8e3d3047"
+  }
+ },
+ "sure_sn": 39.2
+}

@@ -1,0 +1,25 @@
+{
+  "_aciklama": "ÖN-KAYIT (deney-yurutucu, 2026-11-05, K4a ek kart H04; kart hipotezler/H04.md §F.1–§F.3 ve Uygulama notu 3/5; ön-kayıt hipotezler/ONKAYIT-H04.sha256). PWWS-500 (TextAttack 0.3.10 PWWSRen2019 DEĞİŞMEDEN; scripts/pwws_olc.py olc, tur2-pwws satırlarıyla aynı argümanlar) her H04 seed'inin KENDİ modeline uyarlamalı (§F.3); eğitim koşumu aynı oturumun tur3-h04 kuyruğundan varyantlar/H04_rastgele_ikame/pwws_kos.py ile bulunur (run_id kuyruk yazılırken bilinmez). B ve H01 PWWS değerleri tur2-pwws koşumlarından alınır, yeniden koşulmaz (§F.4). Transfer sütunu (val_aua_tf_transfer_b0, B s0 TF metinleri) yalnız ek, karar girdisi DEĞİL (§F.3). PWWS duman/eşdeğerlik tur3-h04 aşama 1'dedir; bu kuyruk yalnız aşama 3 (kapı yok; şef beklenti_kontrol --asama 3 koşar). tur3-h04 aşama kapısında durursa bu kuyruk koşulmaz (kaggle_k4.py E). PWWS birincil karar girdisi değildir: aralık dışı değer durdurmaz, h04_karar.py tutarlılık okumasına girer. Koşum sonrası DEĞİŞTİRİLMEZ (düzeltme: tur3-h04p-v2).",
+  "metrik": "val_aua_pwws",
+  "yon": "max",
+  "asama": {
+    "3": {
+      "aciklama": "TAM: PWWS-500 × H04 s0/s1/s2 (uyarlamalı, --bol otomatik = tur3-h04 aşama 1 PWWS eşdeğerlik kararı).",
+      "kurallar": [
+        {"tur": "sonlu"},
+        {"tur": "min_kosum", "n": 3, "kaynak": "kart §C PWWS tutarlılığı n = 3; eksikse tutarlılık 'tamamlanamadı' (TF sınıfı etkilenmez, §F.2)"},
+        {"tur": "aralik", "varyant": "pwws_H04_rastgele_ikame", "alt": 0.33, "ust": 0.66, "kaynak": "kart Uygulama notu 5: val_aua_pwws ∈ [0.33, 0.66] (B 0.357 … H01 0.617 + pay)"},
+        {"tur": "ikincil_aralik", "metrik": "saldiri_n", "alt": 500, "ust": 500},
+        {"tur": "ikincil_aralik", "metrik": "saldiri_tamam", "alt": 1, "ust": 1},
+        {"tur": "ikincil_aralik", "metrik": "saldiri_temiz_uyum", "alt": 0.99, "ust": 1.0, "kaynak": "pwws_olc.py rc=2 eşiği; Y4/Y5"},
+        {"tur": "ikincil_aralik", "metrik": "ckpt_metrics_sha_ayni", "alt": 1, "ust": 1, "kaynak": "Y12 köken: ölçülen ckpt = aynı oturumun H04 koşumu"},
+        {"tur": "ikincil_aralik", "metrik": "pwws_egitim_run_bulundu", "alt": 1, "ust": 1},
+        {"tur": "ikincil_aralik", "metrik": "transfer_tamam", "alt": 1, "ust": 1},
+        {"tur": "ikincil_aralik", "metrik": "transfer_b0_n", "alt": 1000, "ust": 1000, "kaynak": "B s0 tur 1 TF kayıtları 1 000"},
+        {"tur": "ikincil_aralik", "metrik": "m4_testsiz", "alt": 1, "ust": 1},
+        {"tur": "ikincil_aralik", "metrik": "val_pert_kelime_pct", "alt": 1.0, "ust": 60.0, "kaynak": "tur2-pwws.beklenti.json (mekanik)"},
+        {"tur": "ikincil_aralik", "metrik": "val_sorgu_ort", "alt": 20, "ust": 5000, "kaynak": "tur2-pwws.beklenti.json (mekanik)"}
+      ]
+    }
+  }
+}

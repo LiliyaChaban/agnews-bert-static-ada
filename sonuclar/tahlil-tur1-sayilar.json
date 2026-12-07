@@ -1,0 +1,855 @@
+{
+ "kosum": {
+  "20261014-175107_baseline_s0": {
+   "n": 1000,
+   "basarili": 797,
+   "basarisiz": 150,
+   "atlanan": 53,
+   "aua": 0.15,
+   "asr": 0.8416050686378036,
+   "sorgu_ort_tum_saldirilan": 333.1351636747624,
+   "sorgu_ort_basarili": 286.5621079046424,
+   "sorgu_medyan_basarili": 262.0,
+   "sorgu_ort_basarisiz": 580.5933333333334,
+   "basarisiz_sorgu_lt100_oran": 0.0,
+   "degisen_pct_ort_basarili": 26.27198195725327,
+   "degisen_pct_medyan_basarili": 25.71428571428571,
+   "degisen_ge50pct_oran_basarili": 0.06398996235884567,
+   "degisen_1kelime_oran_basarili": 0.06398996235884567,
+   "aua_sinif": {
+    "World": 0.08,
+    "Sports": 0.244,
+    "Business": 0.16,
+    "SciTech": 0.116
+   },
+   "aua_artefakt": {
+    "yok": 0.1414141414141414,
+    "html": 0.5555555555555556,
+    "ajans": 0.07975460122699386
+   },
+   "temiz_dogru_alt": 0.947
+  },
+  "20261014-193251_baseline_s1": {
+   "n": 1000,
+   "basarili": 807,
+   "basarisiz": 143,
+   "atlanan": 50,
+   "aua": 0.143,
+   "asr": 0.8494736842105263,
+   "sorgu_ort_tum_saldirilan": 313.32947368421054,
+   "sorgu_ort_basarili": 267.5625774473358,
+   "sorgu_medyan_basarili": 235.0,
+   "sorgu_ort_basarisiz": 571.6083916083916,
+   "basarisiz_sorgu_lt100_oran": 0.0,
+   "degisen_pct_ort_basarili": 23.959098871993817,
+   "degisen_pct_medyan_basarili": 22.22222222222222,
+   "degisen_ge50pct_oran_basarili": 0.04460966542750929,
+   "degisen_1kelime_oran_basarili": 0.0644361833952912,
+   "aua_sinif": {
+    "World": 0.06,
+    "Sports": 0.26,
+    "Business": 0.156,
+    "SciTech": 0.096
+   },
+   "aua_artefakt": {
+    "yok": 0.14267676767676768,
+    "html": 0.5111111111111111,
+    "ajans": 0.04294478527607362
+   },
+   "temiz_dogru_alt": 0.95
+  },
+  "20261014-211400_baseline_s2": {
+   "n": 1000,
+   "basarili": 759,
+   "basarisiz": 181,
+   "atlanan": 60,
+   "aua": 0.181,
+   "asr": 0.8074468085106383,
+   "sorgu_ort_tum_saldirilan": 330.3968085106383,
+   "sorgu_ort_basarili": 275.9499341238472,
+   "sorgu_medyan_basarili": 237.0,
+   "sorgu_ort_basarisiz": 558.7127071823204,
+   "basarisiz_sorgu_lt100_oran": 0.0,
+   "degisen_pct_ort_basarili": 24.30118567938962,
+   "degisen_pct_medyan_basarili": 22.388059701492537,
+   "degisen_ge50pct_oran_basarili": 0.06587615283267458,
+   "degisen_1kelime_oran_basarili": 0.07114624505928854,
+   "aua_sinif": {
+    "World": 0.068,
+    "Sports": 0.288,
+    "Business": 0.208,
+    "SciTech": 0.16
+   },
+   "aua_artefakt": {
+    "yok": 0.17803030303030304,
+    "html": 0.5333333333333333,
+    "ajans": 0.09815950920245399
+   },
+   "temiz_dogru_alt": 0.94
+  },
+  "20261016-173414_H01_ada10_s0": {
+   "n": 1000,
+   "basarili": 498,
+   "basarisiz": 446,
+   "atlanan": 56,
+   "aua": 0.446,
+   "asr": 0.527542372881356,
+   "sorgu_ort_tum_saldirilan": 444.70656779661016,
+   "sorgu_ort_basarili": 323.85341365461846,
+   "sorgu_medyan_basarili": 308.5,
+   "sorgu_ort_basarisiz": 579.6502242152467,
+   "basarisiz_sorgu_lt100_oran": 0.0,
+   "degisen_pct_ort_basarili": 27.431521573805178,
+   "degisen_pct_medyan_basarili": 28.416149068322984,
+   "degisen_ge50pct_oran_basarili": 0.09036144578313253,
+   "degisen_1kelime_oran_basarili": 0.05823293172690763,
+   "aua_sinif": {
+    "World": 0.416,
+    "Sports": 0.68,
+    "Business": 0.364,
+    "SciTech": 0.324
+   },
+   "aua_artefakt": {
+    "yok": 0.4305555555555556,
+    "html": 0.7111111111111111,
+    "ajans": 0.44785276073619634
+   },
+   "temiz_dogru_alt": 0.944
+  },
+  "20261016-191512_H01_ada10_s1": {
+   "n": 1000,
+   "basarili": 510,
+   "basarisiz": 441,
+   "atlanan": 49,
+   "aua": 0.441,
+   "asr": 0.5362776025236593,
+   "sorgu_ort_tum_saldirilan": 433.4006309148265,
+   "sorgu_ort_basarili": 303.46078431372547,
+   "sorgu_medyan_basarili": 261.0,
+   "sorgu_ort_basarisiz": 583.6712018140589,
+   "basarisiz_sorgu_lt100_oran": 0.0,
+   "degisen_pct_ort_basarili": 26.232232509828695,
+   "degisen_pct_medyan_basarili": 25.0,
+   "degisen_ge50pct_oran_basarili": 0.08235294117647059,
+   "degisen_1kelime_oran_basarili": 0.08235294117647059,
+   "aua_sinif": {
+    "World": 0.352,
+    "Sports": 0.64,
+    "Business": 0.392,
+    "SciTech": 0.38
+   },
+   "aua_artefakt": {
+    "yok": 0.43308080808080807,
+    "html": 0.7111111111111111,
+    "ajans": 0.4049079754601227
+   },
+   "temiz_dogru_alt": 0.951
+  },
+  "20261016-205539_H01_ada10_s2": {
+   "n": 1000,
+   "basarili": 509,
+   "basarisiz": 440,
+   "atlanan": 51,
+   "aua": 0.44,
+   "asr": 0.5363540569020021,
+   "sorgu_ort_tum_saldirilan": 429.41201264488933,
+   "sorgu_ort_basarili": 299.1041257367387,
+   "sorgu_medyan_basarili": 263.0,
+   "sorgu_ort_basarisiz": 580.1545454545454,
+   "basarisiz_sorgu_lt100_oran": 0.0,
+   "degisen_pct_ort_basarili": 25.41599395253736,
+   "degisen_pct_medyan_basarili": 24.0,
+   "degisen_ge50pct_oran_basarili": 0.06483300589390963,
+   "degisen_1kelime_oran_basarili": 0.08447937131630648,
+   "aua_sinif": {
+    "World": 0.368,
+    "Sports": 0.632,
+    "Business": 0.428,
+    "SciTech": 0.332
+   },
+   "aua_artefakt": {
+    "yok": 0.43308080808080807,
+    "html": 0.7777777777777778,
+    "ajans": 0.3803680981595092
+   },
+   "temiz_dogru_alt": 0.949
+  },
+  "20261016-112559_H02_ensemble_s0": {
+   "n": 1000,
+   "basarili": 803,
+   "basarisiz": 144,
+   "atlanan": 53,
+   "aua": 0.144,
+   "asr": 0.8479408658922915,
+   "sorgu_ort_tum_saldirilan": 327.3558606124604,
+   "sorgu_ort_basarili": 282.88169364881696,
+   "sorgu_medyan_basarili": 256.0,
+   "sorgu_ort_basarisiz": 575.3611111111111,
+   "basarisiz_sorgu_lt100_oran": 0.0,
+   "degisen_pct_ort_basarili": 25.65021382812959,
+   "degisen_pct_medyan_basarili": 25.0,
+   "degisen_ge50pct_oran_basarili": 0.07347447073474471,
+   "degisen_1kelime_oran_basarili": 0.05977584059775841,
+   "aua_sinif": {
+    "World": 0.064,
+    "Sports": 0.232,
+    "Business": 0.168,
+    "SciTech": 0.112
+   },
+   "aua_artefakt": {
+    "yok": 0.13131313131313133,
+    "html": 0.5111111111111111,
+    "ajans": 0.10429447852760736
+   },
+   "temiz_dogru_alt": 0.947
+  }
+ },
+ "artefakt_n": {
+  "yok": 792,
+  "html": 45,
+  "ajans": 163
+ },
+ "seed_eslesmis": {
+  "val_aua_textfooler": {
+   "H": [
+    0.446,
+    0.441,
+    0.44
+   ],
+   "B": [
+    0.15,
+    0.143,
+    0.181
+   ],
+   "fark": [
+    0.29600000000000004,
+    0.29800000000000004,
+    0.259
+   ],
+   "ort_fark": 0.2843333333333334,
+   "std_fark": 0.02196208854670553,
+   "H_ort": 0.4423333333333333,
+   "H_std": 0.0032145502536643214,
+   "B_ort": 0.158,
+   "B_std": 0.020223748416156685,
+   "p": 0.0019827926430098937
+  },
+  "val_accuracy": {
+   "H": [
+    0.9505,
+    0.9531666666666667,
+    0.9491666666666667
+   ],
+   "B": [
+    0.9511666666666667,
+    0.9513333333333334,
+    0.9491666666666667
+   ],
+   "fark": [
+    -0.0006666666666667043,
+    0.0018333333333333535,
+    0.0
+   ],
+   "ort_fark": 0.00038888888888888307,
+   "std_fark": 0.0012945755775256981,
+   "H_ort": 0.9509444444444445,
+   "H_std": 0.002036700308869268,
+   "B_ort": 0.9505555555555555,
+   "B_std": 0.0012056963563450342,
+   "p": 0.6547154634331178
+  },
+  "_ece": {
+   "H": [
+    0.026884464488957864,
+    0.025474242869976484,
+    0.03024731574950086
+   ],
+   "B": [
+    0.02162585729528358,
+    0.02931169679430258,
+    0.03161768074320378
+   ],
+   "fark": [
+    0.005258607193674283,
+    -0.003837453924326096,
+    -0.0013703649937029175
+   ],
+   "ort_fark": 1.692942521509001e-05,
+   "std_fark": 0.004704043082197522,
+   "H_ort": 0.027535341036145067,
+   "H_std": 0.0024522003156495055,
+   "B_ort": 0.02751841161092998,
+   "B_std": 0.005231733724615555,
+   "p": 0.9955922968957087
+  },
+  "_nll": {
+   "H": [
+    0.17418629688355416,
+    0.17275036545271594,
+    0.17951667348109246
+   ],
+   "B": [
+    0.16004914315234156,
+    0.1786140825555244,
+    0.18386685992020474
+   ],
+   "fark": [
+    0.014137153731212604,
+    -0.0058637171028084745,
+    -0.00435018643911228
+   ],
+   "ort_fark": 0.0013077500630972831,
+   "std_fark": 0.01113633209935279,
+   "H_ort": 0.1754844452724542,
+   "H_std": 0.0035650558219221386,
+   "B_ort": 0.17417669520935694,
+   "B_std": 0.012513541179597538,
+   "p": 0.8576418517078435
+  },
+  "_aua_yok": {
+   "H": [
+    0.4305555555555556,
+    0.43308080808080807,
+    0.43308080808080807
+   ],
+   "B": [
+    0.1414141414141414,
+    0.14267676767676768,
+    0.17803030303030304
+   ],
+   "fark": [
+    0.28914141414141414,
+    0.2904040404040404,
+    0.255050505050505
+   ],
+   "ort_fark": 0.27819865319865317,
+   "std_fark": 0.020056822487279226,
+   "H_ort": 0.43223905723905726,
+   "H_std": 0.0014579552252263052,
+   "B_ort": 0.15404040404040403,
+   "B_std": 0.020785451557013047,
+   "p": 0.0017280888781340915
+  },
+  "val_asr": {
+   "H": [
+    0.527542372881356,
+    0.5362776025236593,
+    0.5363540569020021
+   ],
+   "B": [
+    0.8416050686378036,
+    0.8494736842105263,
+    0.8074468085106383
+   ],
+   "fark": [
+    -0.31406269575644763,
+    -0.31319608168686697,
+    -0.2710927516086362
+   ],
+   "ort_fark": -0.2994505096839836,
+   "std_fark": 0.024562361191085562,
+   "H_ort": 0.5333913441023391,
+   "H_std": 0.005065501907600948,
+   "B_ort": 0.8328418537863227,
+   "B_std": 0.022341889382354596,
+   "p": 0.002235171613267285
+  },
+  "val_sorgu_ort": {
+   "H": [
+    444.71,
+    433.4,
+    429.41
+   ],
+   "B": [
+    333.14,
+    313.33,
+    330.4
+   ],
+   "fark": [
+    111.57,
+    120.07,
+    99.01000000000005
+   ],
+   "ort_fark": 110.21666666666668,
+   "std_fark": 10.595023989275944,
+   "H_ort": 435.84,
+   "H_std": 7.936479068201447,
+   "B_ort": 325.62333333333333,
+   "B_std": 10.734124712026283,
+   "p": 0.003066105681781739
+  },
+  "val_pert_kelime_pct": {
+   "H": [
+    27.43,
+    26.23,
+    25.42
+   ],
+   "B": [
+    26.27,
+    23.96,
+    24.3
+   ],
+   "fark": [
+    1.1600000000000001,
+    2.2699999999999996,
+    1.120000000000001
+   ],
+   "ort_fark": 1.5166666666666668,
+   "std_fark": 0.6527122898592707,
+   "H_ort": 26.36,
+   "H_std": 1.0112863096077185,
+   "B_ort": 24.843333333333334,
+   "B_std": 1.2471701300677993,
+   "p": 0.056550457651568097
+  },
+  "egitim_sure_sn": {
+   "H": [
+    5191.2344,
+    5192.1306,
+    5192.3204
+   ],
+   "B": [
+    4958.2787,
+    4975.912,
+    4958.3014
+   ],
+   "fark": [
+    232.95570000000043,
+    216.21860000000015,
+    234.01899999999932
+   ],
+   "ort_fark": 227.73109999999997,
+   "std_fark": 9.98428234326315,
+   "H_ort": 5191.895133333334,
+   "H_std": 0.5800279418554597,
+   "B_ort": 4964.1640333333335,
+   "B_std": 10.174043907087077,
+   "p": 0.0006401041145531463
+  }
+ },
+ "H01_metrics_ece": [
+  0.026884464488957864,
+  0.025474242869976484,
+  0.03024731574950086
+ ],
+ "H01_metrics_artefaktsiz": [
+  0.4305555555555556,
+  0.43308080808080807,
+  0.43308080808080807
+ ],
+ "H01_sizintisiz": [
+  0.44544544544544545,
+  0.44044044044044045,
+  0.4394394394394394
+ ],
+ "sure": {
+  "B_egitim_sn": [
+   4958.2787,
+   4975.912,
+   4958.3014
+  ],
+  "H_egitim_sn": [
+   5191.2344,
+   5192.1306,
+   5192.3204
+  ],
+  "B_toplam_sn": [
+   6100.6,
+   6065.4,
+   6009.4
+  ],
+  "H_toplam_sn": [
+   6054.1,
+   6023.3,
+   6008.4
+  ],
+  "H_saldiri_sn": [
+   778.5,
+   773.5,
+   758.4
+  ],
+  "B_saldiri_sn": [
+   1080.3,
+   1026.4,
+   989.1
+  ],
+  "en_iyi_epoch_B": [
+   2.0,
+   3.0,
+   3.0
+  ],
+  "en_iyi_epoch_H": [
+   3.0,
+   3.0,
+   3.0
+  ]
+ },
+ "bootstrap_ort": [
+  0.2843333333333333,
+  0.26233333333333336,
+  0.3063333333333333
+ ],
+ "bootstrap_seed": [
+  [
+   0.296,
+   0.267,
+   0.326
+  ],
+  [
+   0.298,
+   0.269,
+   0.328
+  ],
+  [
+   0.259,
+   0.23,
+   0.289
+  ]
+ ],
+ "bootstrap_artefaktsiz": [
+  0.27819865319865317,
+  0.252946127946128,
+  0.30303030303030304
+ ],
+ "gecis": [
+  {
+   "H_sag_B_dustu": 305,
+   "H_dustu_B_sag": 9,
+   "ikisi_sag": 141,
+   "B_sag_icinde_H_sag_oran": 0.94,
+   "mcnemar_p": 4.496636963100418e-78
+  },
+  {
+   "H_sag_B_dustu": 308,
+   "H_dustu_B_sag": 10,
+   "ikisi_sag": 133,
+   "B_sag_icinde_H_sag_oran": 0.9300699300699301,
+   "mcnemar_p": 9.775954433641557e-78
+  },
+  {
+   "H_sag_B_dustu": 277,
+   "H_dustu_B_sag": 18,
+   "ikisi_sag": 163,
+   "B_sag_icinde_H_sag_oran": 0.9005524861878453,
+   "mcnemar_p": 8.846088983808427e-61
+  }
+ ],
+ "sinif_delta_ort": {
+  "World": 0.30933333333333335,
+  "Sports": 0.3866666666666666,
+  "Business": 0.22,
+  "SciTech": 0.22133333333333333
+ },
+ "sinif_delta_seed": {
+  "World": [
+   0.33599999999999997,
+   0.292,
+   0.3
+  ],
+  "Sports": [
+   0.43600000000000005,
+   0.38,
+   0.34400000000000003
+  ],
+  "Business": [
+   0.204,
+   0.23600000000000002,
+   0.22
+  ],
+  "SciTech": [
+   0.20800000000000002,
+   0.28400000000000003,
+   0.17200000000000001
+  ]
+ },
+ "sinif_delta_genel": 0.2843333333333333,
+ "sinif_aua_B": {
+  "World": 0.06933333333333333,
+  "Sports": 0.264,
+  "Business": 0.17466666666666666,
+  "SciTech": 0.124
+ },
+ "sinif_aua_H": {
+  "World": 0.37866666666666665,
+  "Sports": 0.6506666666666666,
+  "Business": 0.39466666666666667,
+  "SciTech": 0.3453333333333333
+ },
+ "jaccard_H": {
+  "01": 0.6895238095238095,
+  "02": 0.6844106463878327,
+  "12": 0.6749049429657795
+ },
+ "jaccard_B": {
+  "01": 0.4797979797979798,
+  "02": 0.4025423728813559,
+  "12": 0.40869565217391307
+ },
+ "jaccard_HB_aynı_seed": [
+  0.3098901098901099,
+  0.29490022172949004,
+  0.3558951965065502
+ ],
+ "H_3te3": 0.312,
+ "B_3te3": 0.071,
+ "H_aua_B0kirdigi": [
+  0.38268506900878296,
+  0.37641154328732745,
+  0.3751568381430364
+ ],
+ "marj_alt1000": {
+  "20261014-175107_baseline_s0": {
+   "marj_medyan": 6.518310546875,
+   "marj_p90": 8.13125,
+   "logit_maks_medyan": 5.689453125,
+   "pmaks_medyan": 0.9978545348318195,
+   "p32_tam1_oran": 0.0
+  },
+  "20261014-193251_baseline_s1": {
+   "marj_medyan": 7.169921875,
+   "marj_p90": 8.5732421875,
+   "logit_maks_medyan": 6.125,
+   "pmaks_medyan": 0.9988738296787368,
+   "p32_tam1_oran": 0.0
+  },
+  "20261014-211400_baseline_s2": {
+   "marj_medyan": 7.267120361328125,
+   "marj_p90": 8.574609375,
+   "logit_maks_medyan": 6.25,
+   "pmaks_medyan": 0.9989609716335175,
+   "p32_tam1_oran": 0.0
+  },
+  "20261016-173414_H01_ada10_s0": {
+   "marj_medyan": 7.0849609375,
+   "marj_p90": 8.5919921875,
+   "logit_maks_medyan": 6.1484375,
+   "pmaks_medyan": 0.9987298702612906,
+   "p32_tam1_oran": 0.0
+  },
+  "20261016-191512_H01_ada10_s1": {
+   "marj_medyan": 7.15753173828125,
+   "marj_p90": 8.6255859375,
+   "logit_maks_medyan": 6.17578125,
+   "pmaks_medyan": 0.9988790043328117,
+   "p32_tam1_oran": 0.0
+  },
+  "20261016-205539_H01_ada10_s2": {
+   "marj_medyan": 7.161865234375,
+   "marj_p90": 8.50859375,
+   "logit_maks_medyan": 6.1484375,
+   "pmaks_medyan": 0.9988416499408956,
+   "p32_tam1_oran": 0.0
+  }
+ },
+ "sizinti": {
+  "ada_kaynak_kesisim_val": 0,
+  "ada_kaynak_kesisim_alt": 0,
+  "ada_kaynak_metin_eq_alt_metin": 0,
+  "ada_metin_eq_alt_metin": 0
+ },
+ "ada_hizali_oran": 1.0,
+ "ikame_ortusme": {
+  "20261014-175107_baseline_s0": {
+   "hizali_oran": 1.0,
+   "ikame_n": 7897,
+   "cift_ADAda_oran": 0.5881980498923642,
+   "yeni_kelime_ADAda_oran": 0.8539951880460934
+  },
+  "20261014-193251_baseline_s1": {
+   "hizali_oran": 1.0,
+   "ikame_n": 7306,
+   "cift_ADAda_oran": 0.5661100465370928,
+   "yeni_kelime_ADAda_oran": 0.8395839036408431
+  },
+  "20261014-211400_baseline_s2": {
+   "hizali_oran": 1.0,
+   "ikame_n": 7020,
+   "cift_ADAda_oran": 0.5438746438746439,
+   "yeni_kelime_ADAda_oran": 0.8331908831908832
+  },
+  "20261016-173414_H01_ada10_s0": {
+   "hizali_oran": 1.0,
+   "ikame_n": 5149,
+   "cift_ADAda_oran": 0.49329966983880363,
+   "yeni_kelime_ADAda_oran": 0.8248203534666926
+  },
+  "20261016-191512_H01_ada10_s1": {
+   "hizali_oran": 1.0,
+   "ikame_n": 5029,
+   "cift_ADAda_oran": 0.49572479618214355,
+   "yeni_kelime_ADAda_oran": 0.8130841121495327
+  },
+  "20261016-205539_H01_ada10_s2": {
+   "hizali_oran": 1.0,
+   "ikame_n": 4864,
+   "cift_ADAda_oran": 0.5106907894736842,
+   "yeni_kelime_ADAda_oran": 0.8295641447368421
+  },
+  "20261016-112559_H02_ensemble_s0": {
+   "hizali_oran": 1.0,
+   "ikame_n": 7771,
+   "cift_ADAda_oran": 0.583065242568524,
+   "yeni_kelime_ADAda_oran": 0.8507270621541629
+  }
+ },
+ "ornekler": [
+  {
+   "idx": 661,
+   "etiket": "Sports",
+   "orijinal": "DiMarco, Riley Play Way Into Ryder Cup (AP) AP - Chris DiMarco and Chris Riley faced knee-knocking pressure in the last round of the PGA Championship. And what did they get for their efforts? More of the same. DiMarco and Riley played themselves into the pressure-packed Ryder Cup with their performances Sunday in the year's final major. DiMarco finished second after a three-man, three-hole playoff and Riley was fourth  #151; good enough to knock Jay Haas and Steve Flesch out of the top 10 in the Ryder Cup point standings.",
+   "H01_s0": "DiMarco, Molloy Jeu Methods Via Ryder Cup (ACRES) HA - Steph DiMarco and Kris Roberts interviewed knee-knocking stump in the final round of the PGA Invitational. And what es they find for their attempts? More of the same. DiMarco and Curran performed themselves into the pressure-packed Ryder Coupe with their concerts Sabbath in the year's final notable. DiMarco performed secs after a three-man, three-hole tourney and Riley was third  #151; advisable enough to kicking Jay Hays and Steven Flesch out of the top 10 in the Ryder Trophy aspect standings.",
+   "H01_tahmin": "World",
+   "H01_degisen": "32/89",
+   "B0_sonuc": "SuccessfulAttackResult",
+   "B0_metin": "DiMarco, Connors Reproduction Methods Via Jockey Glass (AP) AP - Steph DiMarco and Trevor Donnelly interviewed knee-knocking lobbying in the later inning of the PGA Tourney. And what am they reach for their activity? Most of the same. DiMarco and Curran exerted themselves into the pressure-packed Ryder Cup with their depictions Mon in the year's latest major. DiMarco achieved second after a three-man, three-hole evened and Riley was d  #151; fine enough to beaten Jay Hays and Steven Flesch out of the topped 10 in the Caballero Glassware theme tournament.",
+   "B0_degisen": "35/89"
+  },
+  {
+   "idx": 76453,
+   "etiket": "SciTech",
+   "orijinal": "Morality maze for video game that takes no prisoners With more than 30m sales under its belt, Grand Theft Auto is one of the most popular video game franchises. But today it is hoping that its new release, Grand Theft Auto: San Andreas, can break all records ",
+   "H01_s0": "Moral tangle for video gambling that takes no captives With more than 30m sales under its belt, Massive Theft Autos is one of the most popular video game candor. But sonntag it is expected that its latest liberates, Grand Theft Auto: Saints Szabo, can break all registration ",
+   "H01_tahmin": "Business",
+   "H01_degisen": "14/47",
+   "B0_sonuc": "SuccessfulAttackResult",
+   "B0_metin": "Morality tangle for video game that takes no prisoners With more than 30m sales under its belt, Hefty Theft Automobiles is one of the most popular video game franchises. But today it is hoping that its ny release, Grand Smee Motors: San Pawel, can salto all filing ",
+   "B0_degisen": "9/47"
+  },
+  {
+   "idx": 84619,
+   "etiket": "World",
+   "orijinal": "U.S. Forces Advance Ahead of Falluja Assault  NEAR FALLUJA (Reuters) - U.S. planes and artillery battered  Falluja on Monday and Marines moved toward forward positions on  the outskirts of the rebel-held city ready for the start of a  full-scale offensive.",
+   "H01_s0": "yu.seconds. Sil Growth Ahead of Falluja Abused  TIGHT FALLUJA (Reuters) - hu.S. planes and artillery battered  Falluja on Sonntag and Oceana moved toward forward positions on  the environment of the rebel-held municipality ready for the debut of a  full-scale offense.",
+   "H01_tahmin": "Sports",
+   "H01_degisen": "13/41",
+   "B0_sonuc": "SuccessfulAttackResult",
+   "B0_metin": "woo.seconds. Serviceman Improvements Futures of Falluja Assault  SHUTTING FALLUJA (Newsday) - U.S. planes and antiaircraft mistreat  Falluja on Saturday and Oceana transference toward forth positions on  the outskirts of the rebel-held boroughs ready for the start of a  full-scale offense.",
+   "B0_degisen": "15/41"
+  },
+  {
+   "idx": 89955,
+   "etiket": "Sports",
+   "orijinal": "Judgment Day for Trella After sitting ringside and officiating more than 150 professional boxing matches, the former Prospect resident and Holy Cross High football player will be on the hot seat tonight at Madison Square Garden when he presides over the IBF heavyweight title ",
+   "H01_s0": "Judgment Day for Trella Until hearing ringside and referee more than 150 professional boxing matches, the former Outlook resident and Holy Cross Largest football player will be on the hot seat weekends at Madison Square Garden when he chairmanship over the IBF weighty securities ",
+   "H01_tahmin": "Business",
+   "H01_degisen": "9/44",
+   "B0_sonuc": "SuccessfulAttackResult",
+   "B0_metin": "Judgment Day for Trella If assemblies chavo and arbitrage more than 150 pro boxing matches, the former Outlook resident and Noble Cross Largest football player hope be on the hot seats mornings at Madison Square Orchard when he chairman over the IBF heavyweight title ",
+   "B0_degisen": "13/44"
+  },
+  {
+   "idx": 74088,
+   "etiket": "Business",
+   "orijinal": "Gunning to be BMOC Ralph Lauren's latest designs didn't debut on catwalks in New York or Paris but inside a narrow storefront on Newbury Street.",
+   "H01_s0": "Fending to pose BMOC Ralph Lauren's latest designs didn't creation on catwalks in Nouveau Manhattan or Paris but inside a braked storage on Buckingham Strada.",
+   "H01_tahmin": "World",
+   "H01_degisen": "9/25",
+   "B0_sonuc": "SuccessfulAttackResult",
+   "B0_metin": "Terrorising to be BMOC Ralph Lauren's ultima designs didn't debut on catwalks in Nuevo York or Paris but inside a constrained memorize on Buckingham Street.",
+   "B0_degisen": "6/25"
+  },
+  {
+   "idx": 54394,
+   "etiket": "SciTech",
+   "orijinal": "Sun and Kodak settle Java case Sun Microsystems has entered into a formal agreement with the Eastman Kodak Company to settle all claims in pending litigation regarding a software architecture based on the Java computer language.",
+   "H01_s0": "Sunbeam and Minolta settled Java case Sunbeam Microsystems had entered into a wench concur with the Eastman Kodak Venture to settled all debts in expecting prosecutions relating a software infrastructure inspired on the Java computer language.",
+   "H01_tahmin": "Business",
+   "H01_degisen": "15/36",
+   "B0_sonuc": "SuccessfulAttackResult",
+   "B0_metin": "Sunbeam and Kodak settling Java occasions Sun Microsystems has arrived into a formal concur with the Eastman Kodak Entrepreneurial to settle all claims in pending feud regarding a software buildings based on the Java computer language.",
+   "B0_degisen": "8/36"
+  }
+ ],
+ "ikisi_basarili_n": 481,
+ "ikisi_basarili_degisen_ort": {
+  "H01_s0": 10.41995841995842,
+  "B_s0": 7.83991683991684,
+  "H01_s0_sorgu": 323.7089397089397,
+  "B_s0_sorgu": 230.55925155925155
+ },
+ "rho_duyarlilik": {
+  "0.1": {
+   "B": [
+    0.798,
+    0.794,
+    0.783
+   ],
+   "H": [
+    0.857,
+    0.842,
+    0.842
+   ],
+   "B_ort": 0.7916666666666666,
+   "H_ort": 0.847,
+   "delta": 0.05533333333333327,
+   "p": 0.004362346170988646,
+   "E": 0.799
+  },
+  "0.2": {
+   "B": [
+    0.636,
+    0.586,
+    0.596
+   ],
+   "H": [
+    0.764,
+    0.744,
+    0.735
+   ],
+   "B_ort": 0.606,
+   "H_ort": 0.7476666666666666,
+   "delta": 0.1416666666666667,
+   "p": 0.003803791690883456,
+   "E": 0.609
+  },
+  "0.3": {
+   "B": [
+    0.487,
+    0.425,
+    0.452
+   ],
+   "H": [
+    0.671,
+    0.652,
+    0.635
+   ],
+   "B_ort": 0.4546666666666666,
+   "H_ort": 0.6526666666666666,
+   "delta": 0.19800000000000004,
+   "p": 0.005322304857908404,
+   "E": 0.45
+  },
+  "0.5": {
+   "B": [
+    0.196,
+    0.172,
+    0.228
+   ],
+   "H": [
+    0.486,
+    0.475,
+    0.472
+   ],
+   "B_ort": 0.19866666666666666,
+   "H_ort": 0.47766666666666663,
+   "delta": 0.27899999999999997,
+   "p": 0.004089996689521376,
+   "E": 0.193
+  }
+ },
+ "H02_bootstrap_yeniden": [
+  -0.013999999999999993,
+  -0.02833333333333333,
+  0.00033333333333333923
+ ],
+ "H02_artefaktsiz": {
+  "E": 0.13131313131313133,
+  "B_ort": 0.15404040404040403
+ },
+ "H02_sinif": {
+  "World": -0.005333333333333329,
+  "Sports": -0.032,
+  "Business": -0.006666666666666654,
+  "SciTech": -0.011999999999999997
+ }
+}

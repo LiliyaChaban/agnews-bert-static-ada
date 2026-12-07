@@ -1,0 +1,9 @@
+{
+  "_doc": "Numbers reported in the paper (Table 2, Section 5.1 and 5.5). tools/check_numbers.py recomputes them from sonuclar/k5-karar-sayilar.json and sonuclar/h04-karar.json. Accuracies in %, differences in percentage points (pp).",
+  "test_textfooler_aua": {"B_mean": 17.6, "B_sd": 1.8, "H01_mean": 46.3, "H01_sd": 1.8, "D_pp": 28.7, "ci95_pp": [26.4, 31.0], "p": 0.004},
+  "test_pwws_aua":       {"B_mean": 36.0, "B_sd": 2.3, "H01_mean": 59.0, "H01_sd": 1.1, "D_pp": 23.0, "ci95_pp": [19.9, 26.1], "p": 0.001},
+  "test_clean_accuracy": {"B_mean": 94.60, "H01_mean": 94.84, "D_pp": 0.25, "p": 0.074},
+  "test_freelb_textfooler_aua": {"H03_mean": 21.2, "H03_sd": 2.2, "D_pp": 3.6, "p": 0.25},
+  "test_ensemble_textfooler_aua": {"H02": 16.1, "D_pp": -1.5},
+  "val_mechanism_control_h04": {"R_textfooler": 0.22, "R_pwws": 0.21, "D4_pp": 6.4, "D_pp": 22.1, "D1_pp": 28.4}
+}

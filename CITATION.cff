@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "If you use this code or these results, please cite the paper."
+title: "Static adversarial data augmentation for BERT on AG News: code and pre-registration"
+authors:
+  - family-names: Chaban
+    given-names: Liliia
+    orcid: "https://orcid.org/0009-0008-6403-4409"
+    affiliation: "Department of Software Engineering, Ostim Technical University"
+  - family-names: Yoncacı
+    given-names: İlker
+    orcid: "https://orcid.org/0009-0005-4263-9632"
+    affiliation: "Department of Software Engineering, Ostim Technical University"
+license: MIT
+preferred-citation:
+  type: article
+  title: "AG News'te BERT için Statik Adversaryal Veri Artırması: İki Kelime-İkame Saldırısında Kazanç, Kaynağı ve Transfer Değerlendirmesinin Yanılgısı"
+  authors:
+    - family-names: Chaban
+      given-names: Liliia
+    - family-names: Yoncacı
+      given-names: İlker
+  year: 2026
+  notes: "Manuscript"

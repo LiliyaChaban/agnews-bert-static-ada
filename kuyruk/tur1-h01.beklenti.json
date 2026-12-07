@@ -1,0 +1,79 @@
+{
+  "_aciklama": "ÖN-KAYIT (deney-yurutucu, 2026-10-15, K4b tur 1; kart hipotezler/H01.md sha256 642cbda6…). H01 adım (b): train_fit (114 000) + ADA örnekleri (Oturum A çıktısı varyantlar/H01_ada10/ada_ornekleri.jsonl, sha256 ada_meta.json ile denetlenir) ile ebeveynle AYNI protokol (rakip_kos.py; 3 epoch, lr 2e-5, batch 32, warmup 0.1, fp16, en iyi epoch val, seed 0/1/2, --model-sakla 1) + val TF 1 000 (--saldiri-bol otomatik). Aşama 1'deki bolme_esdegerlik Oturum B makinesinde karar dosyasını yeniler (tek süreç K3'ü üretmezse rc=2 → İHLAL). Kaynaklar: H01 kartı (Beklenen etki, görülmemiş kadar iyi eşiği, uygulama notu 3: 'aşama 3'te val_acc ∈ [0.940, 0.956], val_aua ∈ [0.20, 0.45]'), K3 (rakip/KURULUM.md; k3-baseline.beklenti.json; baseline egitim_sure_sn 4958/4976/4958, AuA 0.150/0.143/0.181, val_acc 0.9512/0.9513/0.9492; duman 4096/1000 val 0.913–0.916; ön-uçuş 114k 1ep 0.9442). Aşama 3 son aşamadır: kuyruk kapı koşmaz, şef koşar. ÖNEMLİ: aşama 3 'aralik' alt ucu (AuA < 0.20) bir HATA değil kart beklentisinin dışıdır (ÖLDÜR adayı, tahlilci karar verir); üst sınırlar (AuA > 0.60, ΔAuA > +0.35, val_acc > 0.956, Δacc > +0.8 puan) kartın İNCELE (KIRMIZI) eşikleridir. Koşum sonrası DEĞİŞTİRİLMEZ (düzeltme: tur1-h01-v2).",
+  "metrik": "val_aua_textfooler",
+  "yon": "max",
+  "asama": {
+    "1": {
+      "aciklama": "DUMAN: bölme eşdeğerliği (Oturum B makinesi, rc + karar dosyası); 2 seed (0,1) × train 4 096 alt kümesi + orantılı ADA (≈ n_ada·4096/114000 ≈ 230–380) / val 1 000, 1 epoch, TF 20 (--saldiri-bol otomatik). Seed bağlı mı, ADA birleştirme yolu, sha denetimi.",
+      "kurallar": [
+        {"tur": "sonlu"},
+        {"tur": "min_kosum", "n": 3},
+        {"tur": "farkli_seedler_farkli"},
+        {"tur": "ikincil_aralik", "metrik": "esd_tek_k3_ayni", "alt": 1, "ust": 1, "kaynak": "Kullanıcı kararı 2026-10-15 (eşdeğerlik testi; tur1-h02 ile aynı)"},
+        {"tur": "aralik", "varyant": "H01_ada10_duman", "alt": 0.0, "ust": 0.70, "kaynak": "mekanik: K3 duman AuA@20 0.20/0.35 (4096/1000, 1 ep); 0.70 üstü = saldırı çalışmıyor"},
+        {"tur": "ikincil_aralik", "metrik": "val_accuracy", "alt": 0.40, "ust": 1.0,
+         "kaynak": "k3-baseline.beklenti.json aşama 1 (şans 0.25 + ~11 SE); K3 duman 0.913–0.916"},
+        {"tur": "ikincil_aralik", "metrik": "kayip_dustu", "alt": 1, "ust": 1},
+        {"tur": "ikincil_aralik", "metrik": "saldiri_tamam", "alt": 1, "ust": 1},
+        {"tur": "ikincil_aralik", "metrik": "m4_testsiz", "alt": 1, "ust": 1},
+        {"tur": "ikincil_aralik", "metrik": "kopru_uyum_fark", "alt": 0.0, "ust": 0.002, "kaynak": "k3-baseline.beklenti.json aşama 1"},
+        {"tur": "ikincil_aralik", "metrik": "saldiri_temiz_uyum", "alt": 0.99, "ust": 1.0},
+        {"tur": "ikincil_aralik", "metrik": "n_train_ozgun", "alt": 4096, "ust": 4096},
+        {"tur": "ikincil_aralik", "metrik": "ada_n_eklenen", "alt": 100, "ust": 600,
+         "kaynak": "orantılı ek: round(n_ada × 4096/114000), n_ada ∈ [6 500, 10 500] (tur1-h01u aşama 3) → 234–377; mekanik pay"},
+        {"tur": "ikincil_aralik", "metrik": "egitim_sure_sn", "alt": 5, "ust": 900, "kaynak": "k3-baseline.beklenti.json aşama 1"}
+      ]
+    },
+    "2": {
+      "aciklama": "ÖN-UÇUŞ (kart Bütçe satırı: '20 000 + orantılı ek örnekle 1 ep ve TF 100'): seed 0, train 20 000 + ≈1 140–1 840 ADA, val 6 000, 1 epoch, TF 100. Süre/bellek; doğruluk ve saldırı büyüklükleri mertebesinde mi. (Bu ölçekte ebeveyn kolu yok → yön testi yok; yön aşama 3'te leaderboard'la.)",
+      "kurallar": [
+        {"tur": "sonlu"},
+        {"tur": "min_kosum", "n": 1},
+        {"tur": "aralik", "varyant": "H01_ada10_onucus", "alt": 0.02, "ust": 0.60,
+         "kaynak": "K3 ön-uçuş (114k, 1 ep) AuA@100 0.09; 20k modeli daha zayıf, ADA yükseltebilir; 0.02 altı (Jin p=.125 altında P≈1e-6) veya 0.60 üstü (kart KIRMIZI mutlak eşiği) kurulum hatası sayılır"},
+        {"tur": "ikincil_aralik", "metrik": "val_accuracy", "alt": 0.88, "ust": 0.956,
+         "kaynak": "K3 duman 4096/1ep 0.913–0.916, ön-uçuş 114k/1ep 0.944 → 20k/1ep ≈ 0.92–0.94 beklenir; üst 0.956 = H01 kartı KIRMIZI (val_acc > 0.956 → İNCELE)"},
+        {"tur": "ikincil_aralik", "metrik": "kayip_dustu", "alt": 1, "ust": 1},
+        {"tur": "ikincil_aralik", "metrik": "m4_testsiz", "alt": 1, "ust": 1},
+        {"tur": "ikincil_aralik", "metrik": "kopru_uyum_fark", "alt": 0.0, "ust": 0.0017, "kaynak": "k3-baseline.beklenti.json aşama 2"},
+        {"tur": "ikincil_aralik", "metrik": "saldiri_temiz_uyum", "alt": 0.99, "ust": 1.0},
+        {"tur": "ikincil_aralik", "metrik": "saldiri_tamam", "alt": 1, "ust": 1},
+        {"tur": "ikincil_aralik", "metrik": "n_train_ozgun", "alt": 20000, "ust": 20000},
+        {"tur": "ikincil_aralik", "metrik": "ada_n_eklenen", "alt": 1100, "ust": 1900, "kaynak": "20000/114000 × [6 500, 10 500] = 1 140–1 842"},
+        {"tur": "ikincil_aralik", "metrik": "egitim_sure_sn", "alt": 30, "ust": 900,
+         "kaynak": "≈ 21 600 örnek / ~69 örnek/sn (K3 egitim_ornek_sn 68.98) ≈ 5 dk; 15 dk üstü = fp16/GPU/DataParallel sorunu"},
+        {"tur": "ikincil_aralik", "metrik": "saldiri_sure_sn", "alt": 10, "ust": 1800, "kaynak": "k3-baseline.beklenti.json aşama 2"},
+        {"tur": "ikincil_aralik", "metrik": "val_pert_kelime_pct", "alt": 5.0, "ust": 45.0, "kaynak": "Jin'20 T3 22.0%; K3 24–26%"},
+        {"tur": "ikincil_aralik", "metrik": "val_sorgu_ort", "alt": 30, "ust": 3000, "kaynak": "Jin'20 T3 357; K3 313–333"},
+        {"tur": "ikincil_aralik", "metrik": "gpu_tepe_bellek_mib_gpu0", "alt": 500, "ust": 15000, "kaynak": "T4 15 360 MiB; K3 3 271"}
+      ]
+    },
+    "3": {
+      "aciklama": "TAM: seed 0,1,2 × (114 000 + tüm ADA, 3 epoch, en iyi epoch val) + 1 000 TF. Kart karar ölçütleri (ÖLDÜR ΔAuA < +5.0 veya Δacc < −1.0; TUT ΔAuA ≥ +8.9 veya p < 0.05 ve artefaktsız ΔAuA ≥ 0.5×genel) tahlilcinindir; burada beklenti aralığı ve KIRMIZI tavanlar.",
+      "kurallar": [
+        {"tur": "sonlu"},
+        {"tur": "min_kosum", "n": 3},
+        {"tur": "farkli_seedler_farkli"},
+        {"tur": "aralik", "varyant": "H01_ada10", "alt": 0.20, "ust": 0.45,
+         "kaynak": "H01 kartı uygulama notu 3: 'aşama 3'te val_aua ∈ [0.20, 0.45]' (baseline 0.158 + beklenen ΔAuA +8…+20 puan, Li 2021 T2 ADA +19.5). Alt ucun ihlali = kart beklentisinin altında (ÖLDÜR adayı), hata değil."},
+        {"tur": "ikincil_aralik", "metrik": "val_aua_textfooler", "alt": 0.0, "ust": 0.60, "kaynak": "H01 kartı KIRMIZI: mutlak AuA > 0.60 → İNCELE (yalnız FreeLB++ 51.5)"},
+        {"tur": "ikincil_aralik", "metrik": "delta_aua_vs_ebeveyn", "alt": -1.0, "ust": 0.35, "kaynak": "H01 kartı KIRMIZI: ΔAuA > +35 puan → İNCELE (ADA'nın en iyi Δ'sının ~1.8 katı)"},
+        {"tur": "ikincil_aralik", "metrik": "val_accuracy", "alt": 0.940, "ust": 0.956,
+         "kaynak": "H01 kartı uygulama notu 3 [0.940, 0.956]; üst 0.956 = KIRMIZI (lit-çıpa §4)"},
+        {"tur": "ikincil_aralik", "metrik": "delta_acc_vs_ebeveyn", "alt": -1.0, "ust": 0.008, "kaynak": "H01 kartı KIRMIZI: Δval_acc > +0.8 puan → İNCELE"},
+        {"tur": "ikincil_aralik", "metrik": "egitim_sure_orani_vs_ebeveyn", "alt": 0.5, "ust": 1.15,
+         "kaynak": "H01 kartı ikincil: egitim_sure_sn ebeveynin ≤ 1.15 katı beklenir (+%5.7–9.2 veri)"},
+        {"tur": "ikincil_aralik", "metrik": "n_train_ozgun", "alt": 114000, "ust": 114000},
+        {"tur": "ikincil_aralik", "metrik": "ada_n_eklenen", "alt": 6500, "ust": 10500, "kaynak": "tur1-h01u aşama 3 ile aynı"},
+        {"tur": "ikincil_aralik", "metrik": "saldiri_n", "alt": 1000, "ust": 1000},
+        {"tur": "ikincil_aralik", "metrik": "saldiri_temiz_uyum", "alt": 0.99, "ust": 1.0},
+        {"tur": "ikincil_aralik", "metrik": "kopru_uyum_fark", "alt": 0.0, "ust": 0.0017},
+        {"tur": "ikincil_aralik", "metrik": "m4_testsiz", "alt": 1, "ust": 1},
+        {"tur": "ikincil_aralik", "metrik": "kayip_dustu", "alt": 1, "ust": 1},
+        {"tur": "ikincil_aralik", "metrik": "val_pert_kelime_pct", "alt": 5.0, "ust": 45.0},
+        {"tur": "ikincil_aralik", "metrik": "saldiri_sure_sn", "alt": 60, "ust": 10800, "kaynak": "k3-baseline.beklenti.json aşama 3"},
+        {"tur": "ikincil_aralik", "metrik": "gpu_tepe_bellek_mib_gpu0", "alt": 500, "ust": 15000}
+      ]
+    }
+  }
+}

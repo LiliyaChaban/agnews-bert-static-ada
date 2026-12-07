@@ -1,0 +1,40 @@
+{
+ "ebeveyn": "20261017-170550_duman-cpu-h03-esd-baseline_s0",
+ "k0": "20261017-171502_duman-cpu-h03-esd-k0_s0",
+ "preds_val_bit_ayni": 1,
+ "logit_maks_fark": 0.0,
+ "log_history_ayni": 1,
+ "log_history_n": 6,
+ "saldiri_kayit_ayni": 1,
+ "metrics_ortak_n": 53,
+ "metrics_fark": {},
+ "metrics_ebeveynde_olup_k0da_olmayan": [],
+ "komut_betik": [
+  "D:\\Ostim\\Yapay zeka\\yzmakaleuretimskill\\deney_workspace\\1-3-robust-short-text-classification-adversarial-tra\\rakip\\transformers\\examples\\pytorch\\text-classification\\run_classification.py",
+  "D:\\Ostim\\Yapay zeka\\yzmakaleuretimskill\\deney_workspace\\1-3-robust-short-text-classification-adversarial-tra\\varyantlar\\H03_freelb\\run_freelb.py"
+ ],
+ "komut_argumanlar_ayni": 1,
+ "egitim_dosyasi_ayni": 1,
+ "k0_freelb_istatistik": {
+  "alt_sinif": "FreeLBTrainer",
+  "k": 0,
+  "adv_lr": 0.03,
+  "init_mag": 0.05,
+  "max_norm": 0.0,
+  "norm_type": "l2",
+  "adim": 64,
+  "yukselis_adim": 0,
+  "naninf_atlanan": 0,
+  "naninf_ilk200": 0,
+  "ilk200_adim": 64,
+  "naninf_ilk200_oran": 0.0,
+  "delta_norm_ort": NaN,
+  "delta0_norm_ort": NaN,
+  "adim_sure_medyan_sn": 0.26852459996007383,
+  "adim_sure_ort_sn": 0.26815346792507216,
+  "adim_sure_n": 53,
+  "n_gpu": 0,
+  "fp16": false
+ },
+ "esdeger": 1
+}

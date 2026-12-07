@@ -1,0 +1,36 @@
+{
+ "kart": "hipotezler/H01.md",
+ "kaynak_dosya": "data/splits/ag_news_train_ada10_kaynak_seed2026.json",
+ "kaynak_dosya_sha256": "8ef6c9bb95ca0cb8dff45ddbd5af9dcf984a053f6e69eec2c0e1d775cab44485",
+ "kaynak_sha256_sira": "67989b6b4789abac01f273dd4643f8e9afa6009060131e7cc0aa07be460491be",
+ "n_kaynak": 11400,
+ "hedef_run": "20261014-175107_baseline_s0",
+ "hedef_ckpt_koken": {
+  "ckpt": "/kaggle/input/notebooks/liliyachaban/notebookc4c89c8756/ws/runs/20261014-175107_baseline_s0/ckpt",
+  "config_run_id": "20261014-175107_baseline_s0",
+  "metrics_sha256": "f22b47630d48d980825063d3f87663669f546a8b8a5d98dca5c7e3ca5d928770",
+  "ref_metrics_sha256": "f22b47630d48d980825063d3f87663669f546a8b8a5d98dca5c7e3ca5d928770",
+  "metrics_ayni": true,
+  "ref_dizin": "/kaggle/working/ws/ref_k3/20261014-175107_baseline_s0",
+  "agirlik": "model.safetensors"
+ },
+ "ada_ornekleri_sha256": "47583f91f213dd4d7ff4dfe37a05f83bb9ce8880978c7916c4e63c1df76a65cc",
+ "n_eklenen": 9386,
+ "basarili": 9386,
+ "basarisiz": 1731,
+ "atlanan": 283,
+ "asr": 0.8442925249617702,
+ "sinif_dagilimi_eklenen": {
+  "World": 2493,
+  "Sports": 2147,
+  "Business": 2360,
+  "SciTech": 2386
+ },
+ "uretim_sure_sn": 6722.7,
+ "ornek_basi_sn": 1.1578940350877192,
+ "projeksiyon_tek_sa": 3.6735533333333326,
+ "projeksiyon_duvar_sa": 1.8647222222222222,
+ "bolme": 2,
+ "tarif": "TextFoolerJin2019 (TA 0.3.10)",
+ "tarih": "2026-10-16T13:45:59"
+}

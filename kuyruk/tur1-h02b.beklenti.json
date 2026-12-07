@@ -1,0 +1,45 @@
+{
+  "_aciklama": "ÖN-KAYIT (deney-yurutucu, 2026-10-15, K4b tur 1). H02 kartı Aşama B (M5 için 2'li ensemble'lar {s0,s1},{s0,s2},{s1,s2}, her biri 1 000 örnek uyarlamalı TF) — YALNIZ Aşama A ön koşulu sağlanırsa koşar: varyantlar/H02_ensemble/asama_b_kosul.py rc=0 (doğruluk denetimi + ΔAuA ≥ +2.0 + bootstrap %95 GA alt > 0 + İNCELE sınırı altı). kuyruk.py koşullu satır desteklemediği için ayrı kuyruk; kaggle_k4.py Oturum B'de koşulu denetleyip başlatır. 'seed' alanı üye kodudur (01/02/12; TextAttack set_seed hep 0). Beklenen 6 000 val acc (K3 preds_val.npz logit ortalaması): {s0,s1} 0.95183, {s0,s2} 0.95217, {s1,s2} 0.95033. Koşum sonrası DEĞİŞTİRİLMEZ.",
+  "metrik": "val_aua_textfooler",
+  "yon": "max",
+  "asama": {
+    "1": {
+      "aciklama": "DUMAN (Oturum B makinesi): K3 ckpt kökeni + 6 000 val acc (3 satır, rc ile) ve 2'li ensemble ({s0,s1}) 20 örnek kod yolu (doğruluk denetimi, transfer).",
+      "kurallar": [
+        {"tur": "sonlu"},
+        {"tur": "min_kosum", "n": 1},
+        {"tur": "ikincil_aralik", "metrik": "ens_k", "alt": 2, "ust": 2},
+        {"tur": "ikincil_aralik", "metrik": "ens_val_dogrulama_ok", "alt": 1, "ust": 1, "kaynak": "H02 kartı doğruluk denetimi (2'li için aynı hesap)"},
+        {"tur": "ikincil_aralik", "metrik": "ens_dogrulama_fark", "alt": -0.0005, "ust": 0.0005, "kaynak": "H02 kartı (±0.0005)"},
+        {"tur": "ikincil_aralik", "metrik": "saldiri_temiz_uyum", "alt": 0.99, "ust": 1.0, "kaynak": "H02 kartı"},
+        {"tur": "ikincil_aralik", "metrik": "ens_tokenizer_ayni", "alt": 1, "ust": 1},
+        {"tur": "ikincil_aralik", "metrik": "saldiri_n", "alt": 20, "ust": 20},
+        {"tur": "ikincil_aralik", "metrik": "transfer_tamam", "alt": 1, "ust": 1},
+        {"tur": "ikincil_aralik", "metrik": "m4_testsiz", "alt": 1, "ust": 1},
+        {"tur": "ikincil_aralik", "metrik": "ens_tekil_ayni_oran_maks", "alt": 0.0, "ust": 0.95, "kaynak": "plasebo yakalayıcı (tur1-h02 ile aynı)"},
+        {"tur": "aralik", "varyant": "H02_ensemble2_duman", "alt": 0.0, "ust": 0.60, "kaynak": "mekanik (tur1-h02 aşama 1 ile aynı)"}
+      ]
+    },
+    "3": {
+      "aciklama": "TAM (Aşama B): üç 2'li ensemble × 1 000 örnek. Kart TUT ölçütü (tahlilci): üçünde de Δ(ens{a,b} − ort(a,b)) > 0 ve ortalama ≥ +1.0. Burada yalnız hata/İNCELE sınırları.",
+      "kurallar": [
+        {"tur": "sonlu"},
+        {"tur": "min_kosum", "n": 3},
+        {"tur": "farkli_seedler_farkli"},
+        {"tur": "aralik", "varyant": "H02_ensemble2", "alt": 0.08, "ust": 0.35, "kaynak": "H02 kartı İNCELE mutlak AuA > 0.35 (üst, KIRMIZI); alt hata bölgesi (tur1-h02 aşama 3 ile aynı gerekçe)"},
+        {"tur": "ikincil_aralik", "metrik": "delta_aua_vs_tekil", "alt": -0.06, "ust": 0.15, "kaynak": "H02 kartı İNCELE ΔAuA > +15 puan (üst, KIRMIZI)"},
+        {"tur": "ikincil_aralik", "metrik": "supheli_sorgu_asr", "alt": 0, "ust": 0, "kaynak": "H02 kartı İNCELE kontrolü"},
+        {"tur": "ikincil_aralik", "metrik": "ens_tekil_ayni_oran_maks", "alt": 0.0, "ust": 0.90, "kaynak": "plasebo yakalayıcı"},
+        {"tur": "ikincil_aralik", "metrik": "ens_k", "alt": 2, "ust": 2},
+        {"tur": "ikincil_aralik", "metrik": "ens_val_dogrulama_ok", "alt": 1, "ust": 1, "kaynak": "H02 kartı"},
+        {"tur": "ikincil_aralik", "metrik": "ens_dogrulama_fark", "alt": -0.0005, "ust": 0.0005, "kaynak": "H02 kartı"},
+        {"tur": "ikincil_aralik", "metrik": "saldiri_temiz_uyum", "alt": 0.99, "ust": 1.0, "kaynak": "H02 kartı"},
+        {"tur": "ikincil_aralik", "metrik": "saldiri_n", "alt": 1000, "ust": 1000},
+        {"tur": "ikincil_aralik", "metrik": "m4_testsiz", "alt": 1, "ust": 1},
+        {"tur": "ikincil_aralik", "metrik": "transfer_eksi_uyarlamali", "alt": -0.05, "ust": 1.0, "kaynak": "Tramèr+ 2020 ilkesi"},
+        {"tur": "ikincil_aralik", "metrik": "val_asr", "alt": 0.55, "ust": 1.0, "kaynak": "tur1-h02 aşama 3 ile aynı"},
+        {"tur": "ikincil_aralik", "metrik": "saldiri_sure_sn", "alt": 60, "ust": 7200, "kaynak": "kart bütçesi Aşama B ≤ 1.8 GPU-sa / 3 koşum"}
+      ]
+    }
+  }
+}

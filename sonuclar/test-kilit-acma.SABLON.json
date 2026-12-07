@@ -1,0 +1,25 @@
+{
+ "_aciklama": "ŞABLON — kilit açma kaydı. ŞEF doldurur, kullanıcı onayıyla, Kaggle oturumundan HEMEN ÖNCE. Dolu taslak: py -3 scripts/k5_test_olc.py kilit-sablon --acan '<şef>' --onaylayan '<kullanıcı>' --onay-kaynagi '<kayıt>' (stdout). Kayıt sonuclar/test-kilit-acma.json olarak saklanır ve defterin ilk hücresine (K5_KILIT_KAYDI) yapıştırılır; ws_kod.zip'e GİRMEZ. 'DOLDUR' içeren alan varsa doğrulayıcı reddeder (rc=2).",
+ "tur": "K5-test-kilit-acma",
+ "zaman_utc": "DOLDUR (ISO-8601 UTC, örn. 2026-10-26T09:00:00Z)",
+ "gecerlilik_bitis_utc": "DOLDUR (zaman_utc + ≤48 sa; öneri +24 sa)",
+ "acan": "DOLDUR (şef)",
+ "onaylayan": "DOLDUR (kullanıcı)",
+ "onay_kaynagi": "DOLDUR (orkestrasyon_durumu.md Kararlar satırı / kullanıcı yanıtı)",
+ "plan_sha256": "DOLDUR (sha256 sonuclar/k5-test-plani.md)",
+ "onkayit_sha256": "DOLDUR (sha256 sonuclar/K5-ONKAYIT.sha256)",
+ "test_parquet_sha256": "71de87ec66bc5737752a2502204dfa6d7fe9856ade3ea444dc6317789a4f13fb",
+ "hf_revizyon": "eb185aade064a813bc0b7f42de02595523103ca4",
+ "kuyruk": "k5-test",
+ "ws_kod_icerik_ozeti": "DOLDUR (colab/ws_kod.zip KOD_SURUM.json icerik_ozeti)",
+ "kaggle_oturum": "DOLDUR (defter sürüm adı k5-test)",
+ "kosumlar": "kuyruk/k5-test.jsonl aşama 3 satırları (kilit-ac + baseline×3, H01×3, H02 ens3, H03×3)",
+ "ckpt_kaynaklari": {
+  "baseline": "k3-baseline",
+  "H01_ada10": "k4-tur1-B",
+  "H03_freelb s0": "k4-tur2-C",
+  "H03_freelb s1,s2": "k4-tur2-D"
+ },
+ "beyan": "Bu kayıttan sonra test kümesi üzerinde arama/seçim yapılmaz; teknik çöküşte aynı komut aynı ayarla yeniden koşulur ve nedeni kayda yazılır; herhangi bir ayar değişikliği ikinci açılıştır ve makalede beyan edilir (D1).",
+ "duman": false
+}

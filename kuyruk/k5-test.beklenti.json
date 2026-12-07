@@ -1,0 +1,309 @@
+{
+ "_aciklama": "ÖN-KAYIT (deney-yurutucu, 2026-10-26, K5). KART DEĞİL: kullanıcı onaylı K5 test planı sonuclar/k5-test-plani.md (tam paket: baseline×3, H01×3, H02 ens3, H03×3 + B s0 TF transfer sütunu; PWWS-500 uyarlamalı; test alt kümesi data/splits/ag_news_test_saldiri1000_seed2026.json = temiz-test 7550'den seed 2026 rastgele 1000, PWWS ilk 500, metin/etiket okunmadan; sha(sıra) 04aa866d…). Eğitim yok: ckpt'ten yalnız değerlendirme (scripts/k5_test_olc.py). AŞAMA 1 = val-mod yeniden üretim kapısı (test KAPALI): aynı kod yolu val'de mevcut koşumları BİREBİR üretmeli — 6000 val doğru sayısı (fark 0 örnek), TF ilk 50 kayıt (sure_sn hariç alan alan), PWWS ilk 50 kayıt (baseline/H01; H03 ve H02 için PWWS val referansı yok → yalnız 10 örnek duman), B s0 val TF transferi (referanslı ailelerde fark 0). Tutmazsa olc rc=2 → mekanik İHLAL → kuyruk durur, test parquet'i İNDİRİLMEZ (kilit-ac aşama 3'ün ilk satırı). Bölme eşdeğerlik satırları (TF 50, PWWS 20) yalnız rc ile kapıya bağlıdır (k5_olcum_tamam taşımazlar). AŞAMA 3 = test (son aşama; kuyruk kapı koşmaz, şef koşar). Test değerlerine yönelik aralık YOK: sonuç ne olursa olsun kuyruk durdurulmaz (plan §6.1c). Yalnız mekanik kurallar (şema, n, temiz uyum, köken, kilit, süre) ve val'den kaynaklı 'görülmemiş kadar iyi' İNCELE eşikleri (plan §5 G5: test AuA ≤ 0.60, test_acc ≤ 0.956) — aşmak İNCELE demektir, durdurma değil. Δ'ya dayalı G5 eşikleri (ΔAuA ≤ +35, Δacc ≤ +0.8) çift gerektirdiğinden scripts/k5_karar.py'de. farkli_seedler_farkli/kollar_farkli KULLANILMADI: eğitim yok, 'seed' = farklı ckpt; plasebo yakalayıcı = ckpt köken (config run_id + metrics sha) + k5_karar'daki aynı-seed kayıt özdeşliği (< 0.90). Koşum sonrası DEĞİŞTİRİLMEZ (düzeltme: k5-test-v2 + D1 beyanı).",
+ "metrik": "k5_olcum_tamam",
+ "yon": "max",
+ "asama": {
+  "1": {
+   "aciklama": "VAL-MOD YENİDEN ÜRETİM KAPISI (test kapalı): TF bölme eşdeğerliği (K3 s0, 50) + PWWS bölme (K3 s0, 20) + 4 aile (baseline s0, H01 s0, H03 s0, H02 ens3) val acc 6000 + TF 50 + PWWS 50/10 + B s0 transfer 1000.",
+   "kurallar": [
+    {
+     "tur": "sonlu"
+    },
+    {
+     "tur": "min_kosum",
+     "n": 4
+    },
+    {
+     "tur": "aralik",
+     "alt": 1,
+     "ust": 1,
+     "kaynak": "mekanik: ölçüm tamamlandı bayrağı"
+    },
+    {
+     "tur": "ikincil_aralik",
+     "metrik": "k5_val_yeniden_uretim_gecti",
+     "alt": 1,
+     "ust": 1,
+     "kaynak": "plan §7: val acc + ilk 50 TF/PWWS kaydı + transfer birebir; tutmazsa test açılmaz"
+    },
+    {
+     "tur": "ikincil_aralik",
+     "metrik": "k5_val_acc_fark_ornek",
+     "alt": 0,
+     "ust": 0,
+     "kaynak": "K4 ckpt-dogrula: 3/3 K3 ve 3/3 H01 fark 0 örnek (runs/20261016-1116*, 20261020-1502*); H02 ens doğrulama fark 0.0"
+    },
+    {
+     "tur": "ikincil_aralik",
+     "metrik": "k5_val_pred_uyum",
+     "alt": 0.999,
+     "ust": 1.0,
+     "kaynak": "Y12 ölçütü"
+    },
+    {
+     "tur": "ikincil_aralik",
+     "metrik": "k5_val_textfooler_esit_oran",
+     "alt": 1,
+     "ust": 1,
+     "kaynak": "Y10 kanıt (iii): bölme eşdeğerlik 50/50 birebir (20261023-143815)"
+    },
+    {
+     "tur": "ikincil_aralik",
+     "metrik": "k5_val_pwws_esit_oran",
+     "alt": 1,
+     "ust": 1,
+     "kaynak": "Y15: PWWS tek↔bölünmüş 20/20 birebir (20261020-150346)"
+    },
+    {
+     "tur": "ikincil_aralik",
+     "metrik": "k5_val_transfer_fark",
+     "alt": 0,
+     "ust": 0,
+     "kaynak": "aynı ckpt, aynı 1000 metin, aynı val_tahmin (bs 128, fp16) → deterministik"
+    },
+    {
+     "tur": "ikincil_aralik",
+     "metrik": "saldiri_temiz_uyum",
+     "alt": 0.99,
+     "ust": 1.0,
+     "kaynak": "Y4/Y5"
+    },
+    {
+     "tur": "ikincil_aralik",
+     "metrik": "pwws_saldiri_temiz_uyum",
+     "alt": 0.99,
+     "ust": 1.0,
+     "kaynak": "Y4/Y5"
+    },
+    {
+     "tur": "ikincil_aralik",
+     "metrik": "ckpt_metrics_sha_ayni",
+     "alt": 1,
+     "ust": 1,
+     "kaynak": "Y12/Y14/Y17 köken"
+    },
+    {
+     "tur": "ikincil_aralik",
+     "metrik": "m4_testsiz",
+     "alt": 1,
+     "ust": 1,
+     "kaynak": "M4: val modunda test yok"
+    },
+    {
+     "tur": "ikincil_aralik",
+     "metrik": "saldiri_n",
+     "alt": 50,
+     "ust": 50,
+     "kaynak": "mekanik"
+    },
+    {
+     "tur": "ikincil_aralik",
+     "metrik": "transfer_tamam",
+     "alt": 1,
+     "ust": 1,
+     "kaynak": "mekanik"
+    },
+    {
+     "tur": "ikincil_aralik",
+     "metrik": "transfer_b0_n",
+     "alt": 1000,
+     "ust": 1000,
+     "kaynak": "B s0 tur 1 TF kayıtları 1000"
+    },
+    {
+     "tur": "ikincil_aralik",
+     "metrik": "val_transfer_b0_oz_dogru_oran",
+     "alt": 0.0,
+     "ust": 0.05,
+     "kaynak": "yol sağlaması: tur 2'de 0.0013"
+    },
+    {
+     "tur": "ikincil_aralik",
+     "metrik": "saldiri_sure_sn",
+     "alt": 5,
+     "ust": 1200,
+     "kaynak": "mekanik tavan: 50 örnek; val ölçümü ≈0.6–1.1 sn/örnek (2 süreç)"
+    },
+    {
+     "tur": "ikincil_aralik",
+     "metrik": "gpu_tepe_bellek_mib_gpu0",
+     "alt": 300,
+     "ust": 15000,
+     "kaynak": "T4 15 360 MiB"
+    }
+   ]
+  },
+  "3": {
+   "aciklama": "TEST (kilit açma kaydı doğrulandıktan sonra): kilit-ac (HF eb185aa'dan indir + sha/içerik/n/sınıf) → baseline/H01 seed çiftleri (s0,s1,s2), H02 ens3, H03 s0–s2; her biri temiz 7600/7550 + TF-1000 + PWWS-500 + B s0 transferi. Karar: scripts/k5_karar.py (plan §5). Bu aşamanın kuralları durdurmaz; ihlal = şef teşhisi/İNCELE.",
+   "kurallar": [
+    {
+     "tur": "sonlu"
+    },
+    {
+     "tur": "min_kosum",
+     "n": 11
+    },
+    {
+     "tur": "aralik",
+     "alt": 1,
+     "ust": 1,
+     "kaynak": "mekanik: ölçüm tamamlandı bayrağı"
+    },
+    {
+     "tur": "ikincil_aralik",
+     "metrik": "m4_testsiz",
+     "alt": 0,
+     "ust": 0,
+     "kaynak": "K5: yalnız -test varyantları"
+    },
+    {
+     "tur": "ikincil_aralik",
+     "metrik": "test_kilidi_acik",
+     "alt": 1,
+     "ust": 1,
+     "kaynak": "mekanik"
+    },
+    {
+     "tur": "ikincil_aralik",
+     "metrik": "k5_sahte_test",
+     "alt": 0,
+     "ust": 0,
+     "kaynak": "gerçek veri"
+    },
+    {
+     "tur": "ikincil_aralik",
+     "metrik": "k5_kilit_kaydi_gecerli",
+     "alt": 1,
+     "ust": 1,
+     "kaynak": "mekanik"
+    },
+    {
+     "tur": "ikincil_aralik",
+     "metrik": "k5_test_parquet_sha_ok",
+     "alt": 1,
+     "ust": 1,
+     "kaynak": "data_manifest 71de87ec…"
+    },
+    {
+     "tur": "ikincil_aralik",
+     "metrik": "k5_test_icerik_sha_ok",
+     "alt": 1,
+     "ust": 1,
+     "kaynak": "data_manifest içerik 8e150730…"
+    },
+    {
+     "tur": "ikincil_aralik",
+     "metrik": "k5_test_sinif_ok",
+     "alt": 1,
+     "ust": 1,
+     "kaynak": "1900/sınıf"
+    },
+    {
+     "tur": "ikincil_aralik",
+     "metrik": "k5_test_n",
+     "alt": 7600,
+     "ust": 7600,
+     "kaynak": "mekanik"
+    },
+    {
+     "tur": "ikincil_aralik",
+     "metrik": "k5_test_temiz_n",
+     "alt": 7550,
+     "ust": 7550,
+     "kaynak": "mekanik"
+    },
+    {
+     "tur": "ikincil_aralik",
+     "metrik": "ckpt_metrics_sha_ayni",
+     "alt": 1,
+     "ust": 1,
+     "kaynak": "köken"
+    },
+    {
+     "tur": "ikincil_aralik",
+     "metrik": "saldiri_temiz_uyum",
+     "alt": 0.99,
+     "ust": 1.0,
+     "kaynak": "Y4/Y5"
+    },
+    {
+     "tur": "ikincil_aralik",
+     "metrik": "pwws_saldiri_temiz_uyum",
+     "alt": 0.99,
+     "ust": 1.0,
+     "kaynak": "Y4/Y5"
+    },
+    {
+     "tur": "ikincil_aralik",
+     "metrik": "saldiri_n",
+     "alt": 1000,
+     "ust": 1000,
+     "kaynak": "plan §2.2"
+    },
+    {
+     "tur": "ikincil_aralik",
+     "metrik": "pwws_saldiri_n",
+     "alt": 500,
+     "ust": 500,
+     "kaynak": "plan §2.2"
+    },
+    {
+     "tur": "ikincil_aralik",
+     "metrik": "transfer_tamam",
+     "alt": 1,
+     "ust": 1,
+     "kaynak": "B s0 satırı kuyrukta ilk"
+    },
+    {
+     "tur": "ikincil_aralik",
+     "metrik": "transfer_b0_n",
+     "alt": 1000,
+     "ust": 1000,
+     "kaynak": "mekanik"
+    },
+    {
+     "tur": "ikincil_aralik",
+     "metrik": "test_transfer_b0_oz_dogru_oran",
+     "alt": 0.0,
+     "ust": 0.05,
+     "kaynak": "yol sağlaması (val 0.0013)"
+    },
+    {
+     "tur": "ikincil_aralik",
+     "metrik": "saldiri_sure_sn",
+     "alt": 60,
+     "ust": 3000,
+     "kaynak": "TAVAN: val TF-1000 588–1127 s (tahlil-tur2-sayilar sure_olcum) ×≈2.7"
+    },
+    {
+     "tur": "ikincil_aralik",
+     "metrik": "pwws_saldiri_sure_sn",
+     "alt": 30,
+     "ust": 1500,
+     "kaynak": "TAVAN: val PWWS-500 278–303 s; ens ≈500 s tahmini ×3"
+    },
+    {
+     "tur": "ikincil_aralik",
+     "metrik": "gpu_tepe_bellek_mib_gpu0",
+     "alt": 300,
+     "ust": 15000,
+     "kaynak": "T4 15 360 MiB"
+    },
+    {
+     "tur": "ikincil_aralik",
+     "metrik": "test_aua_textfooler",
+     "alt": 0.0,
+     "ust": 0.6,
+     "kaynak": "İNCELE eşiği (GÖRÜLMEMİŞ KADAR İYİ; değer aralığı değil): plan §5 G5 = H01 TUT kartı tavanı; val maks 0.447"
+    },
+    {
+     "tur": "ikincil_aralik",
+     "metrik": "test_accuracy",
+     "alt": 0.0,
+     "ust": 0.956,
+     "kaynak": "İNCELE eşiği: plan §5 G5; tur 2 val_acc İNCELE 0.956 (lit üst 0.9514 + pay)"
+    }
+   ]
+  }
+ }
+}

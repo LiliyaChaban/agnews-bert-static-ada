@@ -1,0 +1,299 @@
+{
+ "_aciklama": "ÖN-KAYIT (deney-yurutucu, 2026-10-20). Oturum D kuyruğu: H03 FreeLB s1, s2 (kart hipotezler/H03.md (sha256 702abd38...)). Ön koşul (insan kapısı): şef Oturum C'nin tur2-h03 aşama 1–2 kapılarının geçtiğini ve s0'ın İNCELE/DUR'a takılmadığını onaylamış olmalı (KAGGLE-TALIMAT 'K4 tur 2'). Bu makinede aşama 1: TF bölme eşdeğerliği + tek seed FreeLB duman (fp16/GradScaler yolu bu makinede çalışıyor mu); aşama 3: s1, s2. Aşama 2 tur2-h03'te (aynı ws_kod.zip sürümü) yapıldı; tekrarı bütçe dışı. Koşum sonrası DEĞİŞTİRİLMEZ.",
+ "metrik": "val_aua_textfooler",
+ "yon": "max",
+ "karar_kurallari_kart": {
+  "_not": "Kart karar kuralları (KAPI DEĞİL; beklenti_kontrol bunları okumaz; deney-tahlilci leaderboard ile 3 seed eşleştirilmiş uygular). Kaynak hipotezler/H03.md (sha256 702abd38...)",
+  "OLDUR": "ort ΔAuA < +3.0 puan VEYA ort Δval_acc < −0.5 puan",
+  "TUT": "ΔAuA ≥ +8.9 veya eşleştirilmiş t p < 0.05; ve Δval_acc ≥ −0.5; ve artefaktsız ΔAuA ≥ 0.5 × genel Δ (tutmazsa İNCELE)",
+  "BELIRSIZ": "+3.0 ≤ ΔAuA < +8.9 ve p ≥ 0.05 -> 5 seed kararı kullanıcıda",
+  "INCELE": "ΔAuA > +25 veya AuA > 0.60 veya val_acc > 0.956 veya Δacc > +0.8",
+  "DUR_butce": "ön-uçuş adım süresi oranı > 2.6 veya fp16 δ gradyanı ilk 200 adımın > %5'inde inf/NaN (aşama 2 kapısında; kart kapanmaz, kullanıcıya sorulur)"
+ },
+ "asama": {
+  "1": {
+   "aciklama": "DUMAN: TF bölme eşdeğerliği + H03 FreeLB duman s0.",
+   "kurallar": [
+    {
+     "tur": "sonlu"
+    },
+    {
+     "tur": "min_kosum",
+     "n": 2
+    },
+    {
+     "tur": "ikincil_aralik",
+     "metrik": "esd_tek_k3_ayni",
+     "alt": 1,
+     "ust": 1,
+     "kaynak": "Kullanıcı kararı 2026-10-15 (2-GPU bölme eşdeğerliği; tur 1 ile aynı test, bu makinede)"
+    },
+    {
+     "tur": "aralik",
+     "varyant": "H03_freelb_duman",
+     "alt": 0.0,
+     "ust": 0.7,
+     "kaynak": "mekanik: K3 duman AuA@20 0.20/0.35 (4096/1000, 1 ep); 0.70 üstü = saldırı çalışmıyor (tur1-h01 ile aynı)"
+    },
+    {
+     "tur": "ikincil_aralik",
+     "metrik": "val_accuracy",
+     "alt": 0.4,
+     "ust": 1.0,
+     "kaynak": "k3-baseline.beklenti.json aşama 1 (şans 0.25 + ~11 SE); K3 duman 0.913–0.916"
+    },
+    {
+     "tur": "ikincil_aralik",
+     "metrik": "kayip_dustu",
+     "alt": 1,
+     "ust": 1
+    },
+    {
+     "tur": "ikincil_aralik",
+     "metrik": "saldiri_tamam",
+     "alt": 1,
+     "ust": 1
+    },
+    {
+     "tur": "ikincil_aralik",
+     "metrik": "m4_testsiz",
+     "alt": 1,
+     "ust": 1
+    },
+    {
+     "tur": "ikincil_aralik",
+     "metrik": "kopru_uyum_fark",
+     "alt": 0.0,
+     "ust": 0.002,
+     "kaynak": "k3-baseline.beklenti.json aşama 1"
+    },
+    {
+     "tur": "ikincil_aralik",
+     "metrik": "saldiri_temiz_uyum",
+     "alt": 0.99,
+     "ust": 1.0
+    },
+    {
+     "tur": "ikincil_aralik",
+     "metrik": "n_train",
+     "alt": 4096,
+     "ust": 4096
+    },
+    {
+     "tur": "ikincil_aralik",
+     "metrik": "egitim_sure_sn",
+     "alt": 5,
+     "ust": 1800,
+     "kaynak": "k3-baseline aşama 1 tavanı 900 s × kart beklenen oran ~2"
+    },
+    {
+     "tur": "ikincil_aralik",
+     "metrik": "freelb_istatistik_var",
+     "alt": 1,
+     "ust": 1,
+     "kaynak": "PLASEBO YAKALAYICI: FreeLBTrainer gerçekten kuruldu (yerel CPU'da yamanın etkisiz kaldığı bir hata bu anahtarla yakalandı; YAMALAR Y13)"
+    },
+    {
+     "tur": "ikincil_aralik",
+     "metrik": "freelb_k_eslesti",
+     "alt": 1,
+     "ust": 1
+    },
+    {
+     "tur": "ikincil_aralik",
+     "metrik": "freelb_k",
+     "alt": 2,
+     "ust": 2
+    },
+    {
+     "tur": "ikincil_aralik",
+     "metrik": "freelb_yukselis_orani",
+     "alt": 0.95,
+     "ust": 1.0,
+     "kaynak": "mekanik"
+    },
+    {
+     "tur": "ikincil_aralik",
+     "metrik": "freelb_naninf_ilk200_oran",
+     "alt": 0.0,
+     "ust": 0.05,
+     "kaynak": "hipotezler/H03.md (sha256 702abd38...) DUR eşiği (duman 128 adım üzerinden)"
+    },
+    {
+     "tur": "ikincil_aralik",
+     "metrik": "freelb_delta_norm_ort",
+     "alt": 0.0001,
+     "ust": 1.0,
+     "kaynak": "mekanik (CPU birim testi 0.042)"
+    },
+    {
+     "tur": "ikincil_aralik",
+     "metrik": "gpu_tepe_bellek_mib_gpu0",
+     "alt": 500,
+     "ust": 15000
+    }
+   ]
+  },
+  "3": {
+   "aciklama": "TAM (Oturum D: s1, s2). Şef koşar.",
+   "kurallar": [
+    {
+     "tur": "sonlu"
+    },
+    {
+     "tur": "min_kosum",
+     "n": 3
+    },
+    {
+     "tur": "farkli_seedler_farkli"
+    },
+    {
+     "tur": "aralik",
+     "varyant": "H03_freelb",
+     "alt": 0.16,
+     "ust": 0.32,
+     "kaynak": "hipotezler/H03.md (sha256 702abd38...) uygulama notu 5: 'aşama 3'te val_aua ∈ [0.16, 0.32]' (baseline 0.158 + ΔAuA +4…+10; Li'21 FreeLB +12.5, Hoang'24 +13.1, PGD-K +5.7). ALT UÇ İHLALİ HATA DEĞİL: kart beklentisinin altı (ÖLDÜR adayı; karar tahlilcinin)"
+    },
+    {
+     "tur": "ikincil_aralik",
+     "metrik": "val_aua_textfooler",
+     "alt": 0.0,
+     "ust": 0.6,
+     "kaynak": "hipotezler/H03.md (sha256 702abd38...) İNCELE: mutlak AuA > 0.60"
+    },
+    {
+     "tur": "ikincil_aralik",
+     "metrik": "delta_aua_vs_ebeveyn",
+     "alt": -1.0,
+     "ust": 0.25,
+     "kaynak": "hipotezler/H03.md (sha256 702abd38...) İNCELE: ΔAuA > +25 puan"
+    },
+    {
+     "tur": "ikincil_aralik",
+     "metrik": "val_accuracy",
+     "alt": 0.944,
+     "ust": 0.956,
+     "kaynak": "hipotezler/H03.md (sha256 702abd38...) İNCELE val_acc > 0.956 (not 5'teki üst uç 0.958 İNCELE eşiğinden gevşek -> katı olan 0.956); alt 0.944 = not 5"
+    },
+    {
+     "tur": "ikincil_aralik",
+     "metrik": "delta_acc_vs_ebeveyn",
+     "alt": -1.0,
+     "ust": 0.008,
+     "kaynak": "hipotezler/H03.md (sha256 702abd38...) İNCELE: Δval_acc > +0.8 puan"
+    },
+    {
+     "tur": "ikincil_aralik",
+     "metrik": "egitim_sure_orani_vs_ebeveyn",
+     "alt": 1.7,
+     "ust": 2.6,
+     "kaynak": "hipotezler/H03.md (sha256 702abd38...) uygulama notu 5: adım süresi oranı ∈ [1.7, 2.6] (aynı yapı: 3 epoch + 3 değerlendirme; K3 4958–4976 s)"
+    },
+    {
+     "tur": "ikincil_aralik",
+     "metrik": "freelb_istatistik_var",
+     "alt": 1,
+     "ust": 1
+    },
+    {
+     "tur": "ikincil_aralik",
+     "metrik": "freelb_k_eslesti",
+     "alt": 1,
+     "ust": 1
+    },
+    {
+     "tur": "ikincil_aralik",
+     "metrik": "freelb_k",
+     "alt": 2,
+     "ust": 2
+    },
+    {
+     "tur": "ikincil_aralik",
+     "metrik": "freelb_yukselis_orani",
+     "alt": 0.95,
+     "ust": 1.0,
+     "kaynak": "mekanik: δ güncellemesi adımların ≥%95'inde (inf/NaN atlama ≤%5)"
+    },
+    {
+     "tur": "ikincil_aralik",
+     "metrik": "freelb_naninf_ilk200_oran",
+     "alt": 0.0,
+     "ust": 0.05,
+     "kaynak": "hipotezler/H03.md (sha256 702abd38...) DUR: fp16'da δ gradyanı ilk 200 adımın > %5'inde inf/NaN"
+    },
+    {
+     "tur": "ikincil_aralik",
+     "metrik": "freelb_delta_norm_ort",
+     "alt": 0.0001,
+     "ust": 1.0,
+     "kaynak": "mekanik: ‖δ‖₂ ≈ 0.029 (başlangıç) + 0.03 adım -> ≈0.04–0.06 (CPU birim testi 0.042)"
+    },
+    {
+     "tur": "ikincil_aralik",
+     "metrik": "n_train",
+     "alt": 114000,
+     "ust": 114000
+    },
+    {
+     "tur": "ikincil_aralik",
+     "metrik": "saldiri_n",
+     "alt": 1000,
+     "ust": 1000
+    },
+    {
+     "tur": "ikincil_aralik",
+     "metrik": "epoch",
+     "alt": 3.0,
+     "ust": 3.0,
+     "kaynak": "tam koşum koşulu: delta_*_vs_ebeveyn yalnız n_train 114000 + epoch 3 + saldiri_n 1000 iken yazılır; bu üç kural o anahtarların sessizce atlanmasını yakalar (sahte kök kapı testi 2026-10-20)"
+    },
+    {
+     "tur": "ikincil_aralik",
+     "metrik": "saldiri_temiz_uyum",
+     "alt": 0.99,
+     "ust": 1.0
+    },
+    {
+     "tur": "ikincil_aralik",
+     "metrik": "kopru_uyum_fark",
+     "alt": 0.0,
+     "ust": 0.0017,
+     "kaynak": "k3-baseline.beklenti.json aşama 3"
+    },
+    {
+     "tur": "ikincil_aralik",
+     "metrik": "m4_testsiz",
+     "alt": 1,
+     "ust": 1
+    },
+    {
+     "tur": "ikincil_aralik",
+     "metrik": "kayip_dustu",
+     "alt": 1,
+     "ust": 1
+    },
+    {
+     "tur": "ikincil_aralik",
+     "metrik": "val_pert_kelime_pct",
+     "alt": 5.0,
+     "ust": 45.0,
+     "kaynak": "Jin'20 T3 22.0%; K3 24–26%"
+    },
+    {
+     "tur": "ikincil_aralik",
+     "metrik": "saldiri_sure_sn",
+     "alt": 60,
+     "ust": 10800,
+     "kaynak": "k3-baseline.beklenti.json aşama 3"
+    },
+    {
+     "tur": "ikincil_aralik",
+     "metrik": "gpu_tepe_bellek_mib_gpu0",
+     "alt": 500,
+     "ust": 15000,
+     "kaynak": "T4 15 360 MiB; K3 3 271; kart FreeLB 1.3–1.6× bekler"
+    }
+   ]
+  }
+ }
+}

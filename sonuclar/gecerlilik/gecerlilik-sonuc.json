@@ -1,0 +1,100 @@
+{
+ "n_satir": 50,
+ "eksik_veya_gecersiz": [],
+ "kollar": {
+  "H01_s0": {
+   "n": 25,
+   "etiket_ok": {
+    "k": 21,
+    "oran": 0.84,
+    "wilson95": [
+     0.653,
+     0.936
+    ]
+   },
+   "model_tahmin_ile_ayni": {
+    "k": 4,
+    "oran": 0.16,
+    "wilson95": [
+     0.064,
+     0.347
+    ]
+   },
+   "gecerli_siki": {
+    "k": 1,
+    "oran": 0.04,
+    "wilson95": [
+     0.007,
+     0.195
+    ]
+   },
+   "gecerli_gevsek": {
+    "k": 20,
+    "oran": 0.8,
+    "wilson95": [
+     0.609,
+     0.911
+    ]
+   },
+   "anlam": {
+    "evet": 4,
+    "kismen": 20,
+    "hayir": 1
+   },
+   "dogal": {
+    "evet": 1,
+    "kismen": 5,
+    "hayir": 19
+   },
+   "ort_degisen_oran": 0.26
+  },
+  "baseline_s0": {
+   "n": 25,
+   "etiket_ok": {
+    "k": 23,
+    "oran": 0.92,
+    "wilson95": [
+     0.75,
+     0.978
+    ]
+   },
+   "model_tahmin_ile_ayni": {
+    "k": 2,
+    "oran": 0.08,
+    "wilson95": [
+     0.022,
+     0.25
+    ]
+   },
+   "gecerli_siki": {
+    "k": 3,
+    "oran": 0.12,
+    "wilson95": [
+     0.042,
+     0.3
+    ]
+   },
+   "gecerli_gevsek": {
+    "k": 21,
+    "oran": 0.84,
+    "wilson95": [
+     0.653,
+     0.936
+    ]
+   },
+   "anlam": {
+    "evet": 4,
+    "kismen": 19,
+    "hayir": 2
+   },
+   "dogal": {
+    "evet": 2,
+    "kismen": 6,
+    "hayir": 17
+   },
+   "ort_degisen_oran": 0.256
+  }
+ },
+ "fisher_etiket_ok_p": 0.6671,
+ "fisher_gecerli_gevsek_p": 1.0
+}

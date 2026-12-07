@@ -1,0 +1,200 @@
+# Beklenti Kapısı — kuyruk `k5-test` aşama 3 → **GEÇTİ**
+*2026-10-29 05:37* · metrik `k5_olcum_tamam` (max) · beklenti: `k5-test.beklenti.json` · 11 koşum
+
+| varyant | n | ort | seed değerleri | ort süre (s) |
+|---|---|---|---|---|
+| k5_test_kilit_ac-test | 1 | 1 | 1 | 2.0 |
+| k5_test_baseline-test | 3 | 1 | 1, 1, 1 | 929.1 |
+| k5_test_H01_ada10-test | 3 | 1 | 1, 1, 1 | 1135.3 |
+| k5_test_H02_ens3-test | 1 | 1 | 1 | 1849.4 |
+| k5_test_H03_freelb-test | 3 | 1 | 1, 1, 1 | 955.7 |
+
+## Kurallar
+| seviye | kural | bulgu |
+|---|---|---|
+| 🟢 OK | sonlu | tüm değerler sonlu |
+| 🟢 OK | min_kosum | 11 başarılı koşum (en az 11) |
+| 🟢 OK | aralik | k5_test_kilit_ac-test: ort 1 ∈ [1, 1] (mekanik: ölçüm tamamlandı bayrağı) |
+| 🟢 OK | aralik | k5_test_baseline-test: ort 1 ∈ [1, 1] (mekanik: ölçüm tamamlandı bayrağı) |
+| 🟢 OK | aralik | k5_test_H01_ada10-test: ort 1 ∈ [1, 1] (mekanik: ölçüm tamamlandı bayrağı) |
+| 🟢 OK | aralik | k5_test_H02_ens3-test: ort 1 ∈ [1, 1] (mekanik: ölçüm tamamlandı bayrağı) |
+| 🟢 OK | aralik | k5_test_H03_freelb-test: ort 1 ∈ [1, 1] (mekanik: ölçüm tamamlandı bayrağı) |
+| 🟢 OK | ikincil_aralik | k5_test_kilit_ac-test/s0 m4_testsiz=0 ∈ [0,0] |
+| 🟢 OK | ikincil_aralik | k5_test_baseline-test/s0 m4_testsiz=0 ∈ [0,0] |
+| 🟢 OK | ikincil_aralik | k5_test_H01_ada10-test/s0 m4_testsiz=0 ∈ [0,0] |
+| 🟢 OK | ikincil_aralik | k5_test_baseline-test/s1 m4_testsiz=0 ∈ [0,0] |
+| 🟢 OK | ikincil_aralik | k5_test_H01_ada10-test/s1 m4_testsiz=0 ∈ [0,0] |
+| 🟢 OK | ikincil_aralik | k5_test_baseline-test/s2 m4_testsiz=0 ∈ [0,0] |
+| 🟢 OK | ikincil_aralik | k5_test_H01_ada10-test/s2 m4_testsiz=0 ∈ [0,0] |
+| 🟢 OK | ikincil_aralik | k5_test_H02_ens3-test/s0 m4_testsiz=0 ∈ [0,0] |
+| 🟢 OK | ikincil_aralik | k5_test_H03_freelb-test/s0 m4_testsiz=0 ∈ [0,0] |
+| 🟢 OK | ikincil_aralik | k5_test_H03_freelb-test/s1 m4_testsiz=0 ∈ [0,0] |
+| 🟢 OK | ikincil_aralik | k5_test_H03_freelb-test/s2 m4_testsiz=0 ∈ [0,0] |
+| 🟢 OK | ikincil_aralik | k5_test_kilit_ac-test/s0 test_kilidi_acik=1 ∈ [1,1] |
+| 🟢 OK | ikincil_aralik | k5_test_baseline-test/s0 test_kilidi_acik=1 ∈ [1,1] |
+| 🟢 OK | ikincil_aralik | k5_test_H01_ada10-test/s0 test_kilidi_acik=1 ∈ [1,1] |
+| 🟢 OK | ikincil_aralik | k5_test_baseline-test/s1 test_kilidi_acik=1 ∈ [1,1] |
+| 🟢 OK | ikincil_aralik | k5_test_H01_ada10-test/s1 test_kilidi_acik=1 ∈ [1,1] |
+| 🟢 OK | ikincil_aralik | k5_test_baseline-test/s2 test_kilidi_acik=1 ∈ [1,1] |
+| 🟢 OK | ikincil_aralik | k5_test_H01_ada10-test/s2 test_kilidi_acik=1 ∈ [1,1] |
+| 🟢 OK | ikincil_aralik | k5_test_H02_ens3-test/s0 test_kilidi_acik=1 ∈ [1,1] |
+| 🟢 OK | ikincil_aralik | k5_test_H03_freelb-test/s0 test_kilidi_acik=1 ∈ [1,1] |
+| 🟢 OK | ikincil_aralik | k5_test_H03_freelb-test/s1 test_kilidi_acik=1 ∈ [1,1] |
+| 🟢 OK | ikincil_aralik | k5_test_H03_freelb-test/s2 test_kilidi_acik=1 ∈ [1,1] |
+| 🟢 OK | ikincil_aralik | k5_test_kilit_ac-test/s0 k5_sahte_test=0 ∈ [0,0] |
+| 🟢 OK | ikincil_aralik | k5_test_baseline-test/s0 k5_sahte_test=0 ∈ [0,0] |
+| 🟢 OK | ikincil_aralik | k5_test_H01_ada10-test/s0 k5_sahte_test=0 ∈ [0,0] |
+| 🟢 OK | ikincil_aralik | k5_test_baseline-test/s1 k5_sahte_test=0 ∈ [0,0] |
+| 🟢 OK | ikincil_aralik | k5_test_H01_ada10-test/s1 k5_sahte_test=0 ∈ [0,0] |
+| 🟢 OK | ikincil_aralik | k5_test_baseline-test/s2 k5_sahte_test=0 ∈ [0,0] |
+| 🟢 OK | ikincil_aralik | k5_test_H01_ada10-test/s2 k5_sahte_test=0 ∈ [0,0] |
+| 🟢 OK | ikincil_aralik | k5_test_H02_ens3-test/s0 k5_sahte_test=0 ∈ [0,0] |
+| 🟢 OK | ikincil_aralik | k5_test_H03_freelb-test/s0 k5_sahte_test=0 ∈ [0,0] |
+| 🟢 OK | ikincil_aralik | k5_test_H03_freelb-test/s1 k5_sahte_test=0 ∈ [0,0] |
+| 🟢 OK | ikincil_aralik | k5_test_H03_freelb-test/s2 k5_sahte_test=0 ∈ [0,0] |
+| 🟢 OK | ikincil_aralik | k5_test_kilit_ac-test/s0 k5_kilit_kaydi_gecerli=1 ∈ [1,1] |
+| 🟢 OK | ikincil_aralik | k5_test_kilit_ac-test/s0 k5_test_parquet_sha_ok=1 ∈ [1,1] |
+| 🟢 OK | ikincil_aralik | k5_test_kilit_ac-test/s0 k5_test_icerik_sha_ok=1 ∈ [1,1] |
+| 🟢 OK | ikincil_aralik | k5_test_kilit_ac-test/s0 k5_test_sinif_ok=1 ∈ [1,1] |
+| 🟢 OK | ikincil_aralik | k5_test_kilit_ac-test/s0 k5_test_n=7600 ∈ [7600,7600] |
+| 🟢 OK | ikincil_aralik | k5_test_baseline-test/s0 k5_test_n=7600 ∈ [7600,7600] |
+| 🟢 OK | ikincil_aralik | k5_test_H01_ada10-test/s0 k5_test_n=7600 ∈ [7600,7600] |
+| 🟢 OK | ikincil_aralik | k5_test_baseline-test/s1 k5_test_n=7600 ∈ [7600,7600] |
+| 🟢 OK | ikincil_aralik | k5_test_H01_ada10-test/s1 k5_test_n=7600 ∈ [7600,7600] |
+| 🟢 OK | ikincil_aralik | k5_test_baseline-test/s2 k5_test_n=7600 ∈ [7600,7600] |
+| 🟢 OK | ikincil_aralik | k5_test_H01_ada10-test/s2 k5_test_n=7600 ∈ [7600,7600] |
+| 🟢 OK | ikincil_aralik | k5_test_H02_ens3-test/s0 k5_test_n=7600 ∈ [7600,7600] |
+| 🟢 OK | ikincil_aralik | k5_test_H03_freelb-test/s0 k5_test_n=7600 ∈ [7600,7600] |
+| 🟢 OK | ikincil_aralik | k5_test_H03_freelb-test/s1 k5_test_n=7600 ∈ [7600,7600] |
+| 🟢 OK | ikincil_aralik | k5_test_H03_freelb-test/s2 k5_test_n=7600 ∈ [7600,7600] |
+| 🟢 OK | ikincil_aralik | k5_test_baseline-test/s0 k5_test_temiz_n=7550 ∈ [7550,7550] |
+| 🟢 OK | ikincil_aralik | k5_test_H01_ada10-test/s0 k5_test_temiz_n=7550 ∈ [7550,7550] |
+| 🟢 OK | ikincil_aralik | k5_test_baseline-test/s1 k5_test_temiz_n=7550 ∈ [7550,7550] |
+| 🟢 OK | ikincil_aralik | k5_test_H01_ada10-test/s1 k5_test_temiz_n=7550 ∈ [7550,7550] |
+| 🟢 OK | ikincil_aralik | k5_test_baseline-test/s2 k5_test_temiz_n=7550 ∈ [7550,7550] |
+| 🟢 OK | ikincil_aralik | k5_test_H01_ada10-test/s2 k5_test_temiz_n=7550 ∈ [7550,7550] |
+| 🟢 OK | ikincil_aralik | k5_test_H02_ens3-test/s0 k5_test_temiz_n=7550 ∈ [7550,7550] |
+| 🟢 OK | ikincil_aralik | k5_test_H03_freelb-test/s0 k5_test_temiz_n=7550 ∈ [7550,7550] |
+| 🟢 OK | ikincil_aralik | k5_test_H03_freelb-test/s1 k5_test_temiz_n=7550 ∈ [7550,7550] |
+| 🟢 OK | ikincil_aralik | k5_test_H03_freelb-test/s2 k5_test_temiz_n=7550 ∈ [7550,7550] |
+| 🟢 OK | ikincil_aralik | k5_test_baseline-test/s0 ckpt_metrics_sha_ayni=1 ∈ [1,1] |
+| 🟢 OK | ikincil_aralik | k5_test_H01_ada10-test/s0 ckpt_metrics_sha_ayni=1 ∈ [1,1] |
+| 🟢 OK | ikincil_aralik | k5_test_baseline-test/s1 ckpt_metrics_sha_ayni=1 ∈ [1,1] |
+| 🟢 OK | ikincil_aralik | k5_test_H01_ada10-test/s1 ckpt_metrics_sha_ayni=1 ∈ [1,1] |
+| 🟢 OK | ikincil_aralik | k5_test_baseline-test/s2 ckpt_metrics_sha_ayni=1 ∈ [1,1] |
+| 🟢 OK | ikincil_aralik | k5_test_H01_ada10-test/s2 ckpt_metrics_sha_ayni=1 ∈ [1,1] |
+| 🟢 OK | ikincil_aralik | k5_test_H02_ens3-test/s0 ckpt_metrics_sha_ayni=1 ∈ [1,1] |
+| 🟢 OK | ikincil_aralik | k5_test_H03_freelb-test/s0 ckpt_metrics_sha_ayni=1 ∈ [1,1] |
+| 🟢 OK | ikincil_aralik | k5_test_H03_freelb-test/s1 ckpt_metrics_sha_ayni=1 ∈ [1,1] |
+| 🟢 OK | ikincil_aralik | k5_test_H03_freelb-test/s2 ckpt_metrics_sha_ayni=1 ∈ [1,1] |
+| 🟢 OK | ikincil_aralik | k5_test_baseline-test/s0 saldiri_temiz_uyum=1 ∈ [0.99,1.0] |
+| 🟢 OK | ikincil_aralik | k5_test_H01_ada10-test/s0 saldiri_temiz_uyum=1 ∈ [0.99,1.0] |
+| 🟢 OK | ikincil_aralik | k5_test_baseline-test/s1 saldiri_temiz_uyum=1 ∈ [0.99,1.0] |
+| 🟢 OK | ikincil_aralik | k5_test_H01_ada10-test/s1 saldiri_temiz_uyum=1 ∈ [0.99,1.0] |
+| 🟢 OK | ikincil_aralik | k5_test_baseline-test/s2 saldiri_temiz_uyum=1 ∈ [0.99,1.0] |
+| 🟢 OK | ikincil_aralik | k5_test_H01_ada10-test/s2 saldiri_temiz_uyum=1 ∈ [0.99,1.0] |
+| 🟢 OK | ikincil_aralik | k5_test_H02_ens3-test/s0 saldiri_temiz_uyum=1 ∈ [0.99,1.0] |
+| 🟢 OK | ikincil_aralik | k5_test_H03_freelb-test/s0 saldiri_temiz_uyum=1 ∈ [0.99,1.0] |
+| 🟢 OK | ikincil_aralik | k5_test_H03_freelb-test/s1 saldiri_temiz_uyum=1 ∈ [0.99,1.0] |
+| 🟢 OK | ikincil_aralik | k5_test_H03_freelb-test/s2 saldiri_temiz_uyum=1 ∈ [0.99,1.0] |
+| 🟢 OK | ikincil_aralik | k5_test_baseline-test/s0 pwws_saldiri_temiz_uyum=1 ∈ [0.99,1.0] |
+| 🟢 OK | ikincil_aralik | k5_test_H01_ada10-test/s0 pwws_saldiri_temiz_uyum=1 ∈ [0.99,1.0] |
+| 🟢 OK | ikincil_aralik | k5_test_baseline-test/s1 pwws_saldiri_temiz_uyum=1 ∈ [0.99,1.0] |
+| 🟢 OK | ikincil_aralik | k5_test_H01_ada10-test/s1 pwws_saldiri_temiz_uyum=1 ∈ [0.99,1.0] |
+| 🟢 OK | ikincil_aralik | k5_test_baseline-test/s2 pwws_saldiri_temiz_uyum=1 ∈ [0.99,1.0] |
+| 🟢 OK | ikincil_aralik | k5_test_H01_ada10-test/s2 pwws_saldiri_temiz_uyum=1 ∈ [0.99,1.0] |
+| 🟢 OK | ikincil_aralik | k5_test_H02_ens3-test/s0 pwws_saldiri_temiz_uyum=1 ∈ [0.99,1.0] |
+| 🟢 OK | ikincil_aralik | k5_test_H03_freelb-test/s0 pwws_saldiri_temiz_uyum=1 ∈ [0.99,1.0] |
+| 🟢 OK | ikincil_aralik | k5_test_H03_freelb-test/s1 pwws_saldiri_temiz_uyum=1 ∈ [0.99,1.0] |
+| 🟢 OK | ikincil_aralik | k5_test_H03_freelb-test/s2 pwws_saldiri_temiz_uyum=1 ∈ [0.99,1.0] |
+| 🟢 OK | ikincil_aralik | k5_test_baseline-test/s0 saldiri_n=1000 ∈ [1000,1000] |
+| 🟢 OK | ikincil_aralik | k5_test_H01_ada10-test/s0 saldiri_n=1000 ∈ [1000,1000] |
+| 🟢 OK | ikincil_aralik | k5_test_baseline-test/s1 saldiri_n=1000 ∈ [1000,1000] |
+| 🟢 OK | ikincil_aralik | k5_test_H01_ada10-test/s1 saldiri_n=1000 ∈ [1000,1000] |
+| 🟢 OK | ikincil_aralik | k5_test_baseline-test/s2 saldiri_n=1000 ∈ [1000,1000] |
+| 🟢 OK | ikincil_aralik | k5_test_H01_ada10-test/s2 saldiri_n=1000 ∈ [1000,1000] |
+| 🟢 OK | ikincil_aralik | k5_test_H02_ens3-test/s0 saldiri_n=1000 ∈ [1000,1000] |
+| 🟢 OK | ikincil_aralik | k5_test_H03_freelb-test/s0 saldiri_n=1000 ∈ [1000,1000] |
+| 🟢 OK | ikincil_aralik | k5_test_H03_freelb-test/s1 saldiri_n=1000 ∈ [1000,1000] |
+| 🟢 OK | ikincil_aralik | k5_test_H03_freelb-test/s2 saldiri_n=1000 ∈ [1000,1000] |
+| 🟢 OK | ikincil_aralik | k5_test_baseline-test/s0 pwws_saldiri_n=500 ∈ [500,500] |
+| 🟢 OK | ikincil_aralik | k5_test_H01_ada10-test/s0 pwws_saldiri_n=500 ∈ [500,500] |
+| 🟢 OK | ikincil_aralik | k5_test_baseline-test/s1 pwws_saldiri_n=500 ∈ [500,500] |
+| 🟢 OK | ikincil_aralik | k5_test_H01_ada10-test/s1 pwws_saldiri_n=500 ∈ [500,500] |
+| 🟢 OK | ikincil_aralik | k5_test_baseline-test/s2 pwws_saldiri_n=500 ∈ [500,500] |
+| 🟢 OK | ikincil_aralik | k5_test_H01_ada10-test/s2 pwws_saldiri_n=500 ∈ [500,500] |
+| 🟢 OK | ikincil_aralik | k5_test_H02_ens3-test/s0 pwws_saldiri_n=500 ∈ [500,500] |
+| 🟢 OK | ikincil_aralik | k5_test_H03_freelb-test/s0 pwws_saldiri_n=500 ∈ [500,500] |
+| 🟢 OK | ikincil_aralik | k5_test_H03_freelb-test/s1 pwws_saldiri_n=500 ∈ [500,500] |
+| 🟢 OK | ikincil_aralik | k5_test_H03_freelb-test/s2 pwws_saldiri_n=500 ∈ [500,500] |
+| 🟢 OK | ikincil_aralik | k5_test_baseline-test/s0 transfer_tamam=1 ∈ [1,1] |
+| 🟢 OK | ikincil_aralik | k5_test_H01_ada10-test/s0 transfer_tamam=1 ∈ [1,1] |
+| 🟢 OK | ikincil_aralik | k5_test_baseline-test/s1 transfer_tamam=1 ∈ [1,1] |
+| 🟢 OK | ikincil_aralik | k5_test_H01_ada10-test/s1 transfer_tamam=1 ∈ [1,1] |
+| 🟢 OK | ikincil_aralik | k5_test_baseline-test/s2 transfer_tamam=1 ∈ [1,1] |
+| 🟢 OK | ikincil_aralik | k5_test_H01_ada10-test/s2 transfer_tamam=1 ∈ [1,1] |
+| 🟢 OK | ikincil_aralik | k5_test_H02_ens3-test/s0 transfer_tamam=1 ∈ [1,1] |
+| 🟢 OK | ikincil_aralik | k5_test_H03_freelb-test/s0 transfer_tamam=1 ∈ [1,1] |
+| 🟢 OK | ikincil_aralik | k5_test_H03_freelb-test/s1 transfer_tamam=1 ∈ [1,1] |
+| 🟢 OK | ikincil_aralik | k5_test_H03_freelb-test/s2 transfer_tamam=1 ∈ [1,1] |
+| 🟢 OK | ikincil_aralik | k5_test_baseline-test/s0 transfer_b0_n=1000 ∈ [1000,1000] |
+| 🟢 OK | ikincil_aralik | k5_test_H01_ada10-test/s0 transfer_b0_n=1000 ∈ [1000,1000] |
+| 🟢 OK | ikincil_aralik | k5_test_baseline-test/s1 transfer_b0_n=1000 ∈ [1000,1000] |
+| 🟢 OK | ikincil_aralik | k5_test_H01_ada10-test/s1 transfer_b0_n=1000 ∈ [1000,1000] |
+| 🟢 OK | ikincil_aralik | k5_test_baseline-test/s2 transfer_b0_n=1000 ∈ [1000,1000] |
+| 🟢 OK | ikincil_aralik | k5_test_H01_ada10-test/s2 transfer_b0_n=1000 ∈ [1000,1000] |
+| 🟢 OK | ikincil_aralik | k5_test_H02_ens3-test/s0 transfer_b0_n=1000 ∈ [1000,1000] |
+| 🟢 OK | ikincil_aralik | k5_test_H03_freelb-test/s0 transfer_b0_n=1000 ∈ [1000,1000] |
+| 🟢 OK | ikincil_aralik | k5_test_H03_freelb-test/s1 transfer_b0_n=1000 ∈ [1000,1000] |
+| 🟢 OK | ikincil_aralik | k5_test_H03_freelb-test/s2 transfer_b0_n=1000 ∈ [1000,1000] |
+| 🟢 OK | ikincil_aralik | k5_test_baseline-test/s0 test_transfer_b0_oz_dogru_oran=0.00128 ∈ [0.0,0.05] |
+| 🟢 OK | ikincil_aralik | k5_test_baseline-test/s0 saldiri_sure_sn=632.7 ∈ [60,3000] |
+| 🟢 OK | ikincil_aralik | k5_test_H01_ada10-test/s0 saldiri_sure_sn=808 ∈ [60,3000] |
+| 🟢 OK | ikincil_aralik | k5_test_baseline-test/s1 saldiri_sure_sn=592.7 ∈ [60,3000] |
+| 🟢 OK | ikincil_aralik | k5_test_H01_ada10-test/s1 saldiri_sure_sn=782.9 ∈ [60,3000] |
+| 🟢 OK | ikincil_aralik | k5_test_baseline-test/s2 saldiri_sure_sn=612.7 ∈ [60,3000] |
+| 🟢 OK | ikincil_aralik | k5_test_H01_ada10-test/s2 saldiri_sure_sn=788 ∈ [60,3000] |
+| 🟢 OK | ikincil_aralik | k5_test_H02_ens3-test/s0 saldiri_sure_sn=1153 ∈ [60,3000] |
+| 🟢 OK | ikincil_aralik | k5_test_H03_freelb-test/s0 saldiri_sure_sn=657.9 ∈ [60,3000] |
+| 🟢 OK | ikincil_aralik | k5_test_H03_freelb-test/s1 saldiri_sure_sn=632.8 ∈ [60,3000] |
+| 🟢 OK | ikincil_aralik | k5_test_H03_freelb-test/s2 saldiri_sure_sn=612.6 ∈ [60,3000] |
+| 🟢 OK | ikincil_aralik | k5_test_baseline-test/s0 pwws_saldiri_sure_sn=282 ∈ [30,1500] |
+| 🟢 OK | ikincil_aralik | k5_test_H01_ada10-test/s0 pwws_saldiri_sure_sn=307 ∈ [30,1500] |
+| 🟢 OK | ikincil_aralik | k5_test_baseline-test/s1 pwws_saldiri_sure_sn=282 ∈ [30,1500] |
+| 🟢 OK | ikincil_aralik | k5_test_H01_ada10-test/s1 pwws_saldiri_sure_sn=302 ∈ [30,1500] |
+| 🟢 OK | ikincil_aralik | k5_test_baseline-test/s2 pwws_saldiri_sure_sn=282 ∈ [30,1500] |
+| 🟢 OK | ikincil_aralik | k5_test_H01_ada10-test/s2 pwws_saldiri_sure_sn=301.9 ∈ [30,1500] |
+| 🟢 OK | ikincil_aralik | k5_test_H02_ens3-test/s0 pwws_saldiri_sure_sn=632.2 ∈ [30,1500] |
+| 🟢 OK | ikincil_aralik | k5_test_H03_freelb-test/s0 pwws_saldiri_sure_sn=286.9 ∈ [30,1500] |
+| 🟢 OK | ikincil_aralik | k5_test_H03_freelb-test/s1 pwws_saldiri_sure_sn=276.9 ∈ [30,1500] |
+| 🟢 OK | ikincil_aralik | k5_test_H03_freelb-test/s2 pwws_saldiri_sure_sn=282 ∈ [30,1500] |
+| 🟢 OK | ikincil_aralik | k5_test_baseline-test/s0 gpu_tepe_bellek_mib_gpu0=1493 ∈ [300,15000] |
+| 🟢 OK | ikincil_aralik | k5_test_H01_ada10-test/s0 gpu_tepe_bellek_mib_gpu0=1493 ∈ [300,15000] |
+| 🟢 OK | ikincil_aralik | k5_test_baseline-test/s1 gpu_tepe_bellek_mib_gpu0=1493 ∈ [300,15000] |
+| 🟢 OK | ikincil_aralik | k5_test_H01_ada10-test/s1 gpu_tepe_bellek_mib_gpu0=1493 ∈ [300,15000] |
+| 🟢 OK | ikincil_aralik | k5_test_baseline-test/s2 gpu_tepe_bellek_mib_gpu0=1493 ∈ [300,15000] |
+| 🟢 OK | ikincil_aralik | k5_test_H01_ada10-test/s2 gpu_tepe_bellek_mib_gpu0=1493 ∈ [300,15000] |
+| 🟢 OK | ikincil_aralik | k5_test_H02_ens3-test/s0 gpu_tepe_bellek_mib_gpu0=2341 ∈ [300,15000] |
+| 🟢 OK | ikincil_aralik | k5_test_H03_freelb-test/s0 gpu_tepe_bellek_mib_gpu0=1493 ∈ [300,15000] |
+| 🟢 OK | ikincil_aralik | k5_test_H03_freelb-test/s1 gpu_tepe_bellek_mib_gpu0=1493 ∈ [300,15000] |
+| 🟢 OK | ikincil_aralik | k5_test_H03_freelb-test/s2 gpu_tepe_bellek_mib_gpu0=1493 ∈ [300,15000] |
+| 🟢 OK | ikincil_aralik | k5_test_baseline-test/s0 test_aua_textfooler=0.166 ∈ [0.0,0.6] |
+| 🟢 OK | ikincil_aralik | k5_test_H01_ada10-test/s0 test_aua_textfooler=0.484 ∈ [0.0,0.6] |
+| 🟢 OK | ikincil_aralik | k5_test_baseline-test/s1 test_aua_textfooler=0.165 ∈ [0.0,0.6] |
+| 🟢 OK | ikincil_aralik | k5_test_H01_ada10-test/s1 test_aua_textfooler=0.451 ∈ [0.0,0.6] |
+| 🟢 OK | ikincil_aralik | k5_test_baseline-test/s2 test_aua_textfooler=0.196 ∈ [0.0,0.6] |
+| 🟢 OK | ikincil_aralik | k5_test_H01_ada10-test/s2 test_aua_textfooler=0.454 ∈ [0.0,0.6] |
+| 🟢 OK | ikincil_aralik | k5_test_H02_ens3-test/s0 test_aua_textfooler=0.161 ∈ [0.0,0.6] |
+| 🟢 OK | ikincil_aralik | k5_test_H03_freelb-test/s0 test_aua_textfooler=0.216 ∈ [0.0,0.6] |
+| 🟢 OK | ikincil_aralik | k5_test_H03_freelb-test/s1 test_aua_textfooler=0.231 ∈ [0.0,0.6] |
+| 🟢 OK | ikincil_aralik | k5_test_H03_freelb-test/s2 test_aua_textfooler=0.188 ∈ [0.0,0.6] |
+| 🟢 OK | ikincil_aralik | k5_test_baseline-test/s0 test_accuracy=0.9467 ∈ [0.0,0.956] |
+| 🟢 OK | ikincil_aralik | k5_test_H01_ada10-test/s0 test_accuracy=0.95 ∈ [0.0,0.956] |
+| 🟢 OK | ikincil_aralik | k5_test_baseline-test/s1 test_accuracy=0.9466 ∈ [0.0,0.956] |
+| 🟢 OK | ikincil_aralik | k5_test_H01_ada10-test/s1 test_accuracy=0.9476 ∈ [0.0,0.956] |
+| 🟢 OK | ikincil_aralik | k5_test_baseline-test/s2 test_accuracy=0.9446 ∈ [0.0,0.956] |
+| 🟢 OK | ikincil_aralik | k5_test_H01_ada10-test/s2 test_accuracy=0.9476 ∈ [0.0,0.956] |
+| 🟢 OK | ikincil_aralik | k5_test_H02_ens3-test/s0 test_accuracy=0.9487 ∈ [0.0,0.956] |
+| 🟢 OK | ikincil_aralik | k5_test_H03_freelb-test/s0 test_accuracy=0.9483 ∈ [0.0,0.956] |
+| 🟢 OK | ikincil_aralik | k5_test_H03_freelb-test/s1 test_accuracy=0.9496 ∈ [0.0,0.956] |
+| 🟢 OK | ikincil_aralik | k5_test_H03_freelb-test/s2 test_accuracy=0.9449 ∈ [0.0,0.956] |

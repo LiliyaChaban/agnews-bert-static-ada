@@ -1,0 +1,21 @@
+idx,nitel_tur,gerekce
+38,muglak,IBM arastirmacilarinin e-posta calismasi; is/teknoloji ikisi de savunulabilir (model SciTech)
+3359,muglak,Linux sirketi Lindows halka arzi erteliyor; teknoloji sirketi + finans olayi
+8741,yanlis_etiket,Irak futbol takimi Olimpiyat yari finali; icerik tamamen spor (etiket World)
+8860,muglak,Buzulda WWI askerleri bulundu; arkeoloji/bilim mi dunya haberi mi
+21323,gercek_hata,ABD kampanya finansmani/savunuculuk gruplari; siyaset (World) dogru etiket model Business dedi
+26540,yanlis_etiket,OmniVision hisse fiyati %8 yukseldi; salt borsa haberi (etiket SciTech)
+31033,gercek_hata,Ucakta cep telefonu kullanimi teknolojisi; SciTech makul model Airbus adindan Business dedi
+31259,yanlis_etiket,Kasirgalarin Florida baskanlik secimine etkisi; siyaset (etiket Business)
+33491,yanlis_etiket,Blair: Hindistan BM Guvenlik Konseyi'nde temsil edilmeli; diplomasi (etiket Business)
+42377,yanlis_etiket,Dogu Almanya'da issizlik protestolari ve secimler (BusinessWeek Online kaynakli; etiket SciTech)
+44119,muglak,Phishing dolandiriciliginin maliyeti; guvenlik teknolojisi + sirket maliyeti
+53826,muglak,Howard Stern'in uydu radyoya gecisi; medya sektoru reklam geliri vs teknoloji
+61342,gercek_hata,Japon perakendeci Daiei baskani istifa etti / kurtarma paketi; acikca Business model World dedi
+86831,muglak,Adidas ve FIFA Hollywood filmleriyle ABD'de pazarlama; spor + pazarlama
+92122,gercek_hata,Futbolun fizigi; etiket SciTech makul seedler bolunmus (2 SciTech 1 Sports) logit ortalamasi Sports
+102103,muglak,Ulastirma Bakanligi denetim raporu (AP); ABD hukumet haberi World/SciTech sinirinda
+103661,muglak,ABD enerji uretiminde komur; enerji/cevre SciTech mi Business mi
+104936,muglak,Leeds United devralma teklifi; spor kulubu ama sirket devralma haberi
+105780,gercek_hata,Mark Cuban'in yeni girisimi (metin kesik); World tahmini icin dayanak yok
+106076,muglak,Kuresel cip ekipmani satis tahmini; sektor verisi Business/SciTech sinirinda

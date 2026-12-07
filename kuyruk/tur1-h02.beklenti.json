@@ -1,0 +1,87 @@
+{
+  "_aciklama": "ÖN-KAYIT (deney-yurutucu, 2026-10-15, K4b tur 1; kart hipotezler/H02.md sha256 5f7c7630… mtime 11:01 < bu dosya < kuyruk satırları < ilk koşum). Koşum sonrası DEĞİŞTİRİLMEZ; düzeltme = yeni kuyruk adı (tur1-h02-v2) + gerekçe. Kaynaklar: H02 kartı (Öldürme kuralı, Literatürde görülmemiş kadar iyi eşiği, Bütçe), K3 ölçümleri (runs/2026101*_baseline_s*/saldiri_sonuclari.jsonl, metrics.json; ilk-n tekil AuA: n20 0.15/0.10/0.20, n100 0.12/0.13/0.20, n1000 0.150/0.143/0.181 → ort 0.158; sorgu ort 333/313/330; ASR 0.84/0.85/0.81; saldırı 0.96–1.05 sn/örnek), K3.5 (sonuclar/hata-analizi.md: ensemble logit-ort. val acc 0.95217), kullanıcı kararı 2026-10-15 (2-GPU bölme yalnız 50 örnek eşdeğerlik testinden sonra). Aşama 1 satırlarından k3ckpt_dogrula ana metriği taşımaz (val_aua_textfooler yok) → kapıya rc ile bağlanır: doğrulama tutmazsa betik rc=2 döner → 'mekanik: rc≠0' İHLAL. bolme_esdegerlik de tek süreç K3'ü birebir üretmezse rc=2 (kuyruk durur); yalnız bölünmüş yol tutmazsa rc=0 ve karar dosyası 'tek süreç' der (kayda geçer). Aşama 3 son aşamadır: kuyruk kapı koşmaz, şef beklenti_kontrol.py --kuyruk tur1-h02 --asama 3 koşar; aşama-3 üst sınırları kartın İNCELE (KIRMIZI) eşikleridir.",
+  "metrik": "val_aua_textfooler",
+  "yon": "max",
+  "asama": {
+    "1": {
+      "aciklama": "DUMAN (GPU kod yolu): K3 ckpt'lerinin kökeni + 6 000 val acc'si (±1 örnek, 3 satır, rc ile); 2-GPU bölme eşdeğerliği (s0 ckpt, alt kümenin ilk 50'si; tek süreç ve bölünmüş, K3 kayıtlarıyla örnek başı birebir); H02 ensemble duman (3 üye, 20 örnek uyarlamalı TF; önce 6 000 val doğruluk denetimi; transfer okuması).",
+      "kurallar": [
+        {"tur": "sonlu"},
+        {"tur": "min_kosum", "n": 2},
+        {"tur": "ikincil_aralik", "metrik": "esd_tek_k3_ayni", "alt": 1, "ust": 1,
+         "kaynak": "Kullanıcı kararı 2026-10-15: K3 baseline s0 ckpt ile ilk 50 örnek, K3 saldiri_sonuclari.jsonl ile örnek başı (sonuç/sorgu/saldırılmış metin) birebir; tek süreç tutmazsa ortam K3'ü yeniden üretmiyor → ΔAuA K3'e karşı ölçülemez."},
+        {"tur": "ikincil_aralik", "metrik": "esd_n", "alt": 50, "ust": 50},
+        {"tur": "ikincil_aralik", "metrik": "ens_val_dogrulama_ok", "alt": 1, "ust": 1,
+         "kaynak": "H02 kartı Öldürme kuralı 'Doğruluk denetimi (önce)': ensemble 6 000 val acc = preds_val.npz logit ortalamasından 0.95217 ± 0.0005; tutmazsa İNCELE (sarmalayıcı hatası), metrik kullanılmaz."},
+        {"tur": "ikincil_aralik", "metrik": "ens_dogrulama_fark", "alt": -0.0005, "ust": 0.0005, "kaynak": "H02 kartı (±0.0005)"},
+        {"tur": "ikincil_aralik", "metrik": "saldiri_temiz_uyum", "alt": 0.99, "ust": 1.0,
+         "kaynak": "H02 kartı: saldırı alt kümesinde temiz tahmin uyumu ≥ 0.99 (Y4/Y5 sayısal rejimi; K3'te 1.000)."},
+        {"tur": "ikincil_aralik", "metrik": "ens_k", "alt": 3, "ust": 3},
+        {"tur": "ikincil_aralik", "metrik": "ens_tokenizer_ayni", "alt": 1, "ust": 1, "kaynak": "H02 kartı uygulama notu 1: üç tokenizer dosyasının sha256'sı eşit"},
+        {"tur": "ikincil_aralik", "metrik": "saldiri_n", "alt": 20, "ust": 20},
+        {"tur": "ikincil_aralik", "metrik": "saldiri_tamam", "alt": 1, "ust": 1},
+        {"tur": "ikincil_aralik", "metrik": "transfer_tamam", "alt": 1, "ust": 1},
+        {"tur": "ikincil_aralik", "metrik": "m4_testsiz", "alt": 1, "ust": 1},
+        {"tur": "ikincil_aralik", "metrik": "ens_tekil_ayni_oran_maks", "alt": 0.0, "ust": 0.95,
+         "kaynak": "PLASEBO YAKALAYICI (kollar_farkli eşdeğeri): ensemble kayıtları bir üyenin K3 kaydıyla (sure_sn hariç) neredeyse tümüyle aynıysa sarmalayıcı tek modeli sorguluyor olabilir — H02 kartı İNCELE 'ilk şüpheli: ensemble yerine tek model sorgulanıyor'."},
+        {"tur": "aralik", "varyant": "H02_ensemble_duman", "alt": 0.0, "ust": 0.60,
+         "kaynak": "Mekanik: n=20'de K3 tekil AuA 0.10–0.20 (ilk 20); 0.60 üstü = saldırı fiilen çalışmıyor (USE/gömme/sarmalayıcı softmax hatası). Kart beklentisi değil."}
+      ]
+    },
+    "2": {
+      "aciklama": "ÖN-UÇUŞ: H02 ensemble 100 örnek (alt kümenin ilk 100'ü, 25/sınıf) uyarlamalı TF; doğruluk denetimi, süre/bellek, sorgu ölçümü; kartın beklediği yön (iki taraflı, küçük) ve İNCELE sınırı. ΔAuA burada aynı ilk 100 örnekte K3 tekil AuA ortalamasına (0.150) göre hesaplanır.",
+      "kurallar": [
+        {"tur": "sonlu"},
+        {"tur": "min_kosum", "n": 1},
+        {"tur": "aralik", "varyant": "H02_ensemble_onucus", "alt": 0.03, "ust": 0.40,
+         "kaynak": "K3 ilk-100 tekil AuA 0.12/0.13/0.20 (ort 0.150), n=100 binom SE≈0.036; kart beklenen ΔAuA 0…+5 puan → ens AuA@100 ≈ 0.15–0.20. Alt 0.03 ≈ tekil ortalamanın 3 SE altı (logit ortalaması tekilden belirgin kötü olamaz → etiket/sarmalayıcı hatası); üst 0.40 = kart İNCELE mutlak eşiği 0.35 + n=100 gürültüsü (~1.5 SE)."},
+        {"tur": "ikincil_aralik", "metrik": "delta_aua_vs_tekil", "alt": -0.10, "ust": 0.15,
+         "kaynak": "Üst: H02 kartı 'ΔAuA > +15 puan → İNCELE' (DNE +9.6'nın ~1.5 katı; Li 2021 T2). Alt: kart yönü iki taraflı ve küçük (He 2017, arXiv:1706.04701: uyarlamalı saldırı ensemble'ı büyük ölçüde atlatır, ama ortalama tekilin altına düşürmez); n=100 eşleştirilmiş fark SE≈0.03 → −0.10 ≈ 3 SE (yön/sarmalayıcı hatası)."},
+        {"tur": "ikincil_aralik", "metrik": "supheli_sorgu_asr", "alt": 0, "ust": 0,
+         "kaynak": "H02 kartı İNCELE kontrolü: başarılı saldırılarda ortalama sorgu ebeveynin altına düşmüşken (oran < 0.8) ASR de düşükse (ebeveyn − 0.05) şüpheli."},
+        {"tur": "ikincil_aralik", "metrik": "ens_tekil_ayni_oran_maks", "alt": 0.0, "ust": 0.90, "kaynak": "plasebo yakalayıcı (aşama 1 ile aynı gerekçe; n=100)"},
+        {"tur": "ikincil_aralik", "metrik": "ens_val_dogrulama_ok", "alt": 1, "ust": 1, "kaynak": "H02 kartı"},
+        {"tur": "ikincil_aralik", "metrik": "ens_dogrulama_fark", "alt": -0.0005, "ust": 0.0005, "kaynak": "H02 kartı"},
+        {"tur": "ikincil_aralik", "metrik": "saldiri_temiz_uyum", "alt": 0.99, "ust": 1.0, "kaynak": "H02 kartı"},
+        {"tur": "ikincil_aralik", "metrik": "saldiri_n", "alt": 100, "ust": 100},
+        {"tur": "ikincil_aralik", "metrik": "m4_testsiz", "alt": 1, "ust": 1},
+        {"tur": "ikincil_aralik", "metrik": "transfer_tamam", "alt": 1, "ust": 1},
+        {"tur": "ikincil_aralik", "metrik": "transfer_eksi_uyarlamali", "alt": -0.05, "ust": 1.0,
+         "kaynak": "Tramèr+ 2020 (arXiv:2002.08347) ilkesi: uyarlamalı saldırı transferden zayıf olmamalı; transfer AuA uyarlamalı AuA'nın belirgin altındaysa (>5 puan) saldırı/sarmalayıcı hatası. Kartın A12 ön-kaydı (fark ≥ +10) bir KAPI değildir; tahlilci okur."},
+        {"tur": "ikincil_aralik", "metrik": "val_sorgu_ort", "alt": 30, "ust": 3000,
+         "kaynak": "K3 tekil sorgu ort 313–345 (n=100); ensemble'da yükselmesi beklenir (kart); 3000 üstü = sorgu sayacı/arama hatası"},
+        {"tur": "ikincil_aralik", "metrik": "val_pert_kelime_pct", "alt": 5.0, "ust": 45.0, "kaynak": "K3 24–26%; Jin'20 T3 22.0%; TextAttack 23.5%"},
+        {"tur": "ikincil_aralik", "metrik": "saldiri_sure_sn", "alt": 10, "ust": 1800,
+         "kaynak": "TAVAN: K3 0.96–1.05 sn/örnek × 3 model sorgusu (kart 1.2–2.0 sn/örnek) × 100 / bölme + hazırlık; 30 dk üstü = sorgular CPU'da veya USE yeniden yükleniyor"},
+        {"tur": "ikincil_aralik", "metrik": "gpu_tepe_bellek_mib_gpu0", "alt": 300, "ust": 15000, "kaynak": "T4 15 360 MiB; 3 × BERT-base fp16 çıkarım (kart: tekil tepe 3.3 GB eğitimde)"}
+      ]
+    },
+    "3": {
+      "aciklama": "TAM (Aşama A, karar ölçümü): H02 ensemble 1 000 örnek uyarlamalı TF + transfer okuması (3 kaynak seed) + örnek düzeyi eşleştirilmiş bootstrap. Kuyruk bu aşamadan sonra kapı koşmaz; şef elle koşar. Üst sınırlar kartın İNCELE (KIRMIZI) eşikleridir; alt sınırlar mekanizmaya aykırı (hata) bölgesidir — ÖLDÜR/TUT kararı DEĞİL (o deney-tahlilci'nin, kart: ΔAuA < +2.0 → ÖLDÜR).",
+      "kurallar": [
+        {"tur": "sonlu"},
+        {"tur": "min_kosum", "n": 1},
+        {"tur": "aralik", "varyant": "H02_ensemble", "alt": 0.08, "ust": 0.35,
+         "kaynak": "Üst: H02 kartı 'mutlak AuA > 0.35 → İNCELE' (KIRMIZI). Alt: K3 tekil ort 0.158, n=1000 binom SE 0.012 → 0.08 ≈ 6 SE altı (logit ortalaması tekilden belirgin kötü olamaz → hata)."},
+        {"tur": "ikincil_aralik", "metrik": "delta_aua_vs_tekil", "alt": -0.06, "ust": 0.15,
+         "kaynak": "Üst: H02 kartı 'ΔAuA > +15 puan → İNCELE' (KIRMIZI). Alt: kart eşleştirilmiş bootstrap SE ≈ 0.8 puan → −6 puan ≈ 7 SE (hata bölgesi)."},
+        {"tur": "ikincil_aralik", "metrik": "supheli_sorgu_asr", "alt": 0, "ust": 0, "kaynak": "H02 kartı İNCELE kontrolü"},
+        {"tur": "ikincil_aralik", "metrik": "ens_tekil_ayni_oran_maks", "alt": 0.0, "ust": 0.90, "kaynak": "plasebo yakalayıcı"},
+        {"tur": "ikincil_aralik", "metrik": "ens_val_dogrulama_ok", "alt": 1, "ust": 1, "kaynak": "H02 kartı"},
+        {"tur": "ikincil_aralik", "metrik": "ens_dogrulama_fark", "alt": -0.0005, "ust": 0.0005, "kaynak": "H02 kartı"},
+        {"tur": "ikincil_aralik", "metrik": "saldiri_temiz_uyum", "alt": 0.99, "ust": 1.0, "kaynak": "H02 kartı"},
+        {"tur": "ikincil_aralik", "metrik": "saldiri_n", "alt": 1000, "ust": 1000},
+        {"tur": "ikincil_aralik", "metrik": "m4_testsiz", "alt": 1, "ust": 1},
+        {"tur": "ikincil_aralik", "metrik": "transfer_tamam", "alt": 1, "ust": 1},
+        {"tur": "ikincil_aralik", "metrik": "transfer_eksi_uyarlamali", "alt": -0.05, "ust": 1.0, "kaynak": "Tramèr+ 2020 ilkesi (aşama 2 ile aynı)"},
+        {"tur": "ikincil_aralik", "metrik": "val_asr", "alt": 0.55, "ust": 1.0,
+         "kaynak": "K3 ASR 0.81–0.85; kart İNCELE mutlak AuA 0.35 ve temiz ~0.948 → ASR ≥ 0.63; 0.55 = K3 beklenti alt sınırı (Hoang'24 60.9)"},
+        {"tur": "ikincil_aralik", "metrik": "val_sorgu_ort", "alt": 30, "ust": 3000, "kaynak": "K3 313–333; ensemble'da yükselmesi beklenir"},
+        {"tur": "ikincil_aralik", "metrik": "val_pert_kelime_pct", "alt": 5.0, "ust": 45.0, "kaynak": "K3 24–26%; Jin'20 22.0%"},
+        {"tur": "ikincil_aralik", "metrik": "saldiri_sure_sn", "alt": 60, "ust": 7200,
+         "kaynak": "TAVAN: kart bütçesi Aşama A ≤ 0.8 GPU-sa (1 000 × 1.2–2.0 sn); 2 sa üstü = teşhis"},
+        {"tur": "ikincil_aralik", "metrik": "gpu_tepe_bellek_mib_gpu0", "alt": 300, "ust": 15000}
+      ]
+    }
+  }
+}

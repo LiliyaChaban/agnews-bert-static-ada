@@ -1,0 +1,78 @@
+{
+  "_aciklama": "ÖN-KAYIT (rakip-kurucu, 2026-10-14, kuyruk başlatılmadan ÖNCE). Koşum sonrası DEĞİŞTİRİLMEZ; düzeltme = yeni kuyruk adı (k3-baseline-v2) + gerekçe. Kaynak satırları: notlar/literatur-cipa.md (§1 tablo L1–L6, §2 kapı, §3 protokol, §5 tuzaklar). Varyant adları: aşama 1 'baseline_duman', aşama 2 'baseline_onucus', aşama 3 'baseline' (replikasyon_kapisi.py yalnız 'baseline'ı okur; kısaltılmış koşumlar kapıyı kirletmez). Aşama 3 son aşama olduğu için kuyruk ondan sonra kapı koşmaz → şef: beklenti_kontrol.py --kuyruk k3-baseline --asama 3, sonra replikasyon_kapisi.py.",
+  "metrik": "val_accuracy",
+  "yon": "max",
+  "asama": {
+    "1": {
+      "aciklama": "DUMAN — GPU kod yolu: 2 seed (0,1) × train alt kümesi 4096 / val alt kümesi 1000 (default_rng(2026) permütasyonu), 1 epoch (128 adım), fp16, DataParallel; + TextFooler 20 örnek. Kayıp düşmeli, NaN yok, şansın belirgin üstü, seed'ler farklı, saldırı yolu tamamlanmalı, test anahtarı yok.",
+      "kurallar": [
+        {"tur": "sonlu"},
+        {"tur": "min_kosum", "n": 2},
+        {"tur": "farkli_seedler_farkli"},
+        {"tur": "aralik", "varyant": "baseline_duman", "alt": 0.40, "ust": 1.0,
+         "kaynak": "Mekanik alt sınır: şans düzeyi 0.25 (4 dengeli sınıf, data/data_manifest.md 'Dağılım'); n_val=1000'de şans hipotezi altında SE=√(.25·.75/1000)≈0.0137 → 0.40 şansın ~11 SE üstü. 128 adımlık (4096 örnek) BERT ince ayarı için öğrenme var/yok ayrımı; bir performans çıpası DEĞİL (literatur-cipa.md §1 tam veri değerleri bu ölçekte uygulanmaz). Üst sınır metrik tanımı (≤1)."},
+        {"tur": "ikincil_aralik", "metrik": "kayip_dustu", "alt": 1, "ust": 1},
+        {"tur": "ikincil_aralik", "metrik": "saldiri_tamam", "alt": 1, "ust": 1},
+        {"tur": "ikincil_aralik", "metrik": "m4_testsiz", "alt": 1, "ust": 1},
+        {"tur": "ikincil_aralik", "metrik": "kopru_uyum_fark", "alt": 0.0, "ust": 0.002},
+        {"tur": "ikincil_aralik", "metrik": "egitim_sure_sn", "alt": 5, "ust": 900}
+      ]
+    },
+    "2": {
+      "aciklama": "ÖN-UÇUŞ — tam kod yolu, tam veri (114 000 / 6 000), seed 0, KISALTILMIŞ: 1 epoch (lineer çizelge 1 epoch'ta sıfıra iner) + TextFooler 100 örnek (alt kümenin ilk 100'ü, 25/sınıf). Süre/bellek ölçümü; doğruluk ve saldırı büyüklükleri literatür mertebesinde mi?",
+      "kurallar": [
+        {"tur": "sonlu"},
+        {"tur": "min_kosum", "n": 1},
+        {"tur": "aralik", "varyant": "baseline_onucus", "alt": 0.930, "ust": 0.9574,
+         "kaynak": "literatur-cipa.md §1: BERT-base AG test acc 94.43–95.14 (L1 Jin'20 T2 94.6, L2 Sun'19 T6 94.75, L3 Li'21 T2 94.5, L4 TextAttack kartı 95.14 [en iyi epoch 3/5], L6 Valdes'26 94.43±0.10); §2 kapı YEŞİL alt ucu 0.9413. KISALTILMIŞ eğitim (1 epoch) için alt sınır 1.1 puan gevşetildi → 0.930 (gerekçe: L4 kartında en iyi epoch 3; 1 epoch'ta ≤~1 puan kayıp beklenir). Üst sınır 0.9574 = §2 SARI üst ucu; üstü 'görülmemiş kadar iyi' (§4 eşiği 0.956) → val×train yakın-kopya sızıntısı şüphesi (§2, manifest: 38 yakın kopya)."},
+        {"tur": "ikincil_aralik", "metrik": "kayip_dustu", "alt": 1, "ust": 1},
+        {"tur": "ikincil_aralik", "metrik": "m4_testsiz", "alt": 1, "ust": 1},
+        {"tur": "ikincil_aralik", "metrik": "kopru_uyum_fark", "alt": 0.0, "ust": 0.0017,
+         "kaynak": "köprünün logit'lerinden hesaplanan val acc ile rakip betiğin eval_accuracy'si ≤10/6000 farklı olabilir (fp16/DataParallel sayısal gürültü); üstü = köprü/etiket hizası hatası"},
+        {"tur": "ikincil_aralik", "metrik": "val_aua_textfooler", "alt": 0.02, "ust": 0.50,
+         "kaynak": "literatur-cipa.md §2 ikincil kapı: TF-altı acc 12.5 (Jin'20 T3) – 19.1 (Li'21 T2); Hoang'24 36.8 (§2 uyarı, tarif duyarlılığı). n=100'de binom SE≈0.035; 0.02 altı (Jin p=.125 altında P≈1e-6) veya 0.50 üstü (saldırı neredeyse etkisiz: USE/gömme/tokenizer hatası) kurulum hatası sayılır."},
+        {"tur": "ikincil_aralik", "metrik": "saldiri_dusus_puan", "alt": 0.40, "ust": 1.0,
+         "kaynak": "YÖN kuralı: saldırı altı acc temiz acc'nin belirgin altında olmalı. Literatür düşüşü 94.2→12.5 = 81.7 puan (Jin'20 T3), 94.5→19.1 = 75.4 (Li'21), 95.14→36.8 = 58.3 (Hoang'24); alt sınır 40 puan gevşek mekanik denetim."},
+        {"tur": "ikincil_aralik", "metrik": "val_pert_kelime_pct", "alt": 5.0, "ust": 40.0,
+         "kaynak": "Jin'20 T3 BERT-AG değiştirilen kelime %22.0; TextAttack yeniden-uygulaması %23.5 (literatur-cipa.md §2 Morris'20 T4)"},
+        {"tur": "ikincil_aralik", "metrik": "val_sorgu_ort", "alt": 30, "ust": 2000,
+         "kaynak": "Jin'20 T3 BERT-AG ortalama sorgu 357 (ort. 43 kelime); GreedyWordSwapWIR-delete en az kelime sayısı kadar sorgu yapar"},
+        {"tur": "ikincil_aralik", "metrik": "saldiri_temiz_uyum", "alt": 0.99, "ust": 1.0},
+        {"tur": "ikincil_aralik", "metrik": "egitim_sure_sn", "alt": 60, "ust": 2700,
+         "kaynak": "TAVAN: 1 epoch 114k örnek, 2×T4 fp16 DataParallel tahmini ~8–15 dk (rakip/KURULUM.md §5); 45 dk üstü = fp16/GPU/DataParallel çalışmıyor (sessiz CPU düşüşü dahil) → teşhis"},
+        {"tur": "ikincil_aralik", "metrik": "saldiri_sure_sn", "alt": 10, "ust": 1800,
+         "kaynak": "TAVAN: 100 örnek × ~1–4 sn + hazırlık ~1–2 dk; 30 dk üstü = model sorguları CPU'da veya USE yeniden yükleniyor → teşhis"},
+        {"tur": "ikincil_aralik", "metrik": "gpu_tepe_bellek_mib_gpu0", "alt": 500, "ust": 15000,
+         "kaynak": "T4 15 360 MiB; BERT-base fp16 2×16 batch, 128 token için birkaç GB beklenir; 15 000 üstü = taşma kıyısı"}
+      ]
+    },
+    "3": {
+      "aciklama": "TAM — resmî protokol, seed 0,1,2 × 3 epoch (114k), en iyi epoch val'de; her seed için 1000 örnek TextFooler. Kuyruk bu aşamadan sonra kapı koşmaz; şef beklenti_kontrol.py --asama 3 + replikasyon_kapisi.py koşar.",
+      "kurallar": [
+        {"tur": "sonlu"},
+        {"tur": "min_kosum", "n": 3},
+        {"tur": "farkli_seedler_farkli"},
+        {"tur": "aralik", "varyant": "baseline", "alt": 0.9413, "ust": 0.9574,
+         "kaynak": "literatur-cipa.md §2: replikasyon kapısı lit [0.9443, 0.9514] ± tol 0.003 → YEŞİL [0.9413, 0.9544], SARI üst ucu 0.9574 (tol gerekçesi: en büyük seed std 0.14 ×2 ≈ 0.28; test binom SE 0.26). Üstü KIRMIZI (sızıntı/protokol şüphesi, §2 + §4 eşiği 0.956). Kaynaklar: Jin'20 T2 94.6; Li'21 T2 94.5; Sun'19 T6 94.75; TextAttack kartı 95.14; Valdes'26 T4 94.43±0.10."},
+        {"tur": "ikincil_aralik", "metrik": "val_aua_textfooler", "alt": 0.05, "ust": 0.40,
+         "kaynak": "literatur-cipa.md §2 ikincil kapı lit 0.125–0.191 (Jin'20 T3 12.5; Li'21 T2 19.1; Morris'20 ~19.3) ve tarif duyarlılığı uyarısı (Hoang'24 36.8). Kaba aralık: alt 0.05, üst 0.40 (Hoang'un üstü). Bilgi kapısı; ana karar temiz doğrulukta."},
+        {"tur": "ikincil_aralik", "metrik": "saldiri_dusus_puan", "alt": 0.50, "ust": 1.0,
+         "kaynak": "YÖN kuralı (temiz − AuA > 0, büyük): literatür düşüşleri 81.7 (Jin'20), 75.4 (Li'21), 58.3 (Hoang'24) puan"},
+        {"tur": "ikincil_aralik", "metrik": "val_asr", "alt": 0.55, "ust": 1.0,
+         "kaynak": "ASR çıpası 79.5–86.7% (literatur-cipa.md §2; Morris'20 T4 TextAttack/Reported), Li'21 79.6; Hoang'24 60.9 → alt 0.55"},
+        {"tur": "ikincil_aralik", "metrik": "val_pert_kelime_pct", "alt": 5.0, "ust": 40.0,
+         "kaynak": "Jin'20 T3 %22.0; TextAttack %23.5"},
+        {"tur": "ikincil_aralik", "metrik": "saldiri_n", "alt": 1000, "ust": 1000},
+        {"tur": "ikincil_aralik", "metrik": "saldiri_temiz_uyum", "alt": 0.99, "ust": 1.0},
+        {"tur": "ikincil_aralik", "metrik": "kopru_uyum_fark", "alt": 0.0, "ust": 0.0017},
+        {"tur": "ikincil_aralik", "metrik": "m4_testsiz", "alt": 1, "ust": 1},
+        {"tur": "ikincil_aralik", "metrik": "kayip_dustu", "alt": 1, "ust": 1},
+        {"tur": "ikincil_aralik", "metrik": "egitim_sure_sn", "alt": 300, "ust": 8100,
+         "kaynak": "TAVAN: 3 epoch tahmini ~25–45 dk (2×T4 fp16); 135 dk üstü = donanım/fp16 sorunu"},
+        {"tur": "ikincil_aralik", "metrik": "saldiri_sure_sn", "alt": 60, "ust": 10800,
+         "kaynak": "TAVAN: 1000 örnek × ~1.5–4 sn ≈ 25–70 dk; 3 sa üstü = teşhis"},
+        {"tur": "ikincil_aralik", "metrik": "gpu_tepe_bellek_mib_gpu0", "alt": 500, "ust": 15000}
+      ]
+    }
+  }
+}

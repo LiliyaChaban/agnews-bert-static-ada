@@ -1,0 +1,13 @@
+{
+ "_aciklama": "NLTK veri paketleri, yerel CPU duman testinde (2026-10-14, nltk 3.10.3) nltk.download ile inen dosyaların birebir kopyası. Kaggle'da NLTK 3.10.3 proxy üzerinden indirmeyi reddediyor (pathsec, CWE-918) → paketten kurulur (YAMALAR.md Y9). Dosyalar `<anahtar>.paket` adıyla durur (Kaggle iç içe zip açmasın); içerik zip, hash zip baytlarınındır.",
+ "nltk": "3.10.3",
+ "sha256": {
+  "corpora/omw-1.4.zip": "3b941e664852f3297b6040236626065796a2aaf7d7f9eec8779a3beaa1096c2d",
+  "corpora/stopwords.zip": "48c0e52d8b52546e827f53761fb30300c0ab94f70660d28bd65ba0a86270946b",
+  "corpora/wordnet.zip": "cbda5ea6eef7f36a97a43d4a75f85e07fccbb4f23657d27b4ccbc93e2646ab59",
+  "taggers/averaged_perceptron_tagger.zip": "e1f13cf2532daadfd6f3bc481a49859f0b8ea6432ccdcd83e6a49a5f19008de9",
+  "taggers/averaged_perceptron_tagger_eng.zip": "6025f530624335c67d6547d44757b357b4e79bae030a0383e9887a92c1718f0b",
+  "taggers/universal_tagset.zip": "d490e1ae8f5625dcdfdda04be15c22a2aade8c2561a36a61edcdf0c7d6aa8352",
+  "tokenizers/punkt.zip": "51c3078994aeaf650bfc8e028be4fb42b4a0d177d41c012b6a983979653660ec"
+ }
+}

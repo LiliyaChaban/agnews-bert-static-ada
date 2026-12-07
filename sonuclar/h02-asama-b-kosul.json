@@ -1,0 +1,21 @@
+{
+ "kuyruk": "tur1-h02",
+ "varyant": "H02_ensemble",
+ "run_id": "20261016-112559_H02_ensemble_s0",
+ "val_aua_textfooler": 0.144,
+ "delta_aua": -0.013999999999999993,
+ "ga95": [
+  -0.028999999999999995,
+  0.0006666666666666727
+ ],
+ "delta_aua_metrics": -0.014000000000000012,
+ "esik": 0.02,
+ "kosullar": {
+  "i_dogrulama": true,
+  "ii_delta_ge_esik": false,
+  "iii_ga_alt_gt_0": false,
+  "iv_incele_alti": true
+ },
+ "kosul": false,
+ "not": "Mekanik ön koşul; TUT/ÖLDÜR kararı deney-tahlilci'nin (kart). Aşama B yalnız M5 kanıtı içindir."
+}

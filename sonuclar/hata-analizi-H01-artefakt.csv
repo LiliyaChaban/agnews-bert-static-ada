@@ -1,0 +1,4 @@
+grup,n_val,acc_ort,sinif_dagilimi,n_saldiri_seed_basi,aua_ort,asr_ort,tok_medyan
+html_isaretleme,284,0.9894366197183099,"{'World': 48, 'Sports': 28, 'Business': 128, 'SciTech': 80}",45,0.7333333333333333,0.26666666666666666,91.0
+ajans_etiketi,1052,0.9657794676806084,"{'World': 406, 'Sports': 244, 'Business': 219, 'SciTech': 183}",163,0.4110429447852761,0.5732484076433121,56.0
+yok,4664,0.9452544311034877,"{'World': 1046, 'Sports': 1228, 'Business': 1153, 'SciTech': 1237}",792,0.43223905723905726,0.5411081322609472,49.0

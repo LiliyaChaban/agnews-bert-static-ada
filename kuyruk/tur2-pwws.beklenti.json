@@ -1,0 +1,362 @@
+{
+ "_aciklama": "ÖN-KAYIT (deney-yurutucu, 2026-10-20, K4b tur 2). KART DEĞİL: kullanıcı onayı 2026-10-17 ile K5 rezervinden öne çekilen PWWS ölçümü (VAL, uyarlamalı: her model kendisine). Modeller: K3 baseline s0/s1/s2 (K3 defter çıktısı ckpt'leri) ve H01_ada10 s0/s1/s2 (k4-tur1-B defter çıktısı: 20261016-173414/-191512/-205539). Örnekler: data/splits/ag_news_val_saldiri500_pwws_seed2026.json (= 1000'lik TF alt kümesinin deterministik ilk 500'ü, 125/sınıf; sha(sıra) 6c12ebd7...). Tarif TextAttack 0.3.10 PWWSRen2019 DEĞİŞMEDEN (WordNet ikamesi, weighted-saliency WIR; USE/gömme/POS kısıtı YOK). Saldırı kodu scripts/saldiri_degerlendir.py --saldiri pwws (Y10; GPU'da ilk koşum -> aşama 1 duman şart). 2-GPU bölme yalnız aşama 1'deki PWWS tek<->bölünmüş birebirlik testi geçerse (env/kaggle/bolme_karari_pwws.json). Ek: B s0'ın tur 1 başarılı TF metinlerinin her modele TRANSFERİ (yalnız ileri geçiş; maliyeti ihmal edilebilir; tur 1'de hesaplanmamıştı). Bu ölçüm H01'in TUT kararını DEĞİŞTİRMEZ; tahlilci PWWS-Δ/TF-Δ oranını okur. Yön kuralları bilimsel beklenti DEĞİL, hata yakalayıcıdır: PWWS'de H01'in baseline'dan iyi/kötü/aynı çıkması üçü de meşrudur; yalnız mekanizmayla açıklanamayacak büyüklükler (Δ < −20 veya > +35 puan) durdurur. ckpt-dogrula satırları ana metriği taşımaz -> kapıya rc ile bağlıdır (tutmazsa rc=2 -> mekanik İHLAL). Aşama 1–2'de farkli_seedler_farkli/kollar_farkli KULLANILMADI: eğitim yok, 'seed' = farklı model; küçük n'de iki modelin AuA'sının eşit çıkması hata değildir (n=20'de P≈%15) -> plasebo yakalayıcı olarak örnek düzeyi kayıt özdeşliği (pwws_kayit_ayni_oran_vs_ebeveyn) ve ckpt köken denetimi. Aşama 3 son aşamadır: kuyruk kapı koşmaz, şef koşar. Koşum sonrası DEĞİŞTİRİLMEZ (düzeltme: tur2-pwws-v2).",
+ "metrik": "val_aua_pwws",
+ "yon": "max",
+ "asama": {
+  "1": {
+   "aciklama": "DUMAN (GPU'da ilk PWWS): 6 ckpt köken + 6 000 val doğruluk (rc); PWWS tek<->2 süreç birebirlik (B s0, 20 örnek; aynı zamanda baseline duman); H01 s0 duman 10 örnek (--bol otomatik; transfer yolu).",
+   "kurallar": [
+    {
+     "tur": "sonlu"
+    },
+    {
+     "tur": "min_kosum",
+     "n": 2
+    },
+    {
+     "tur": "aralik",
+     "varyant": "pwws_bolme_esdegerlik",
+     "alt": 0.0,
+     "ust": 0.8,
+     "kaynak": "notlar/literatur-cipa.md'de PWWS x AG News x BERT-base değeri YOK (2026-10-20 kontrolü: PWWS yalnız 'ikincil saldırı önerisi' ve Li'21 ADA'nın PWWS ile üretilmiş olabileceği notu olarak geçiyor) -> literatür çıpası değil, MEKANİK geniş aralık; 0.80 üstü (temiz ~0.95) = saldırı fiilen çalışmıyor (WordNet/NLTK yüklenmedi)"
+    },
+    {
+     "tur": "aralik",
+     "varyant": "pwws_H01_ada10_duman",
+     "alt": 0.0,
+     "ust": 0.95,
+     "kaynak": "mekanik: n=10; 0.95 üstü = hiçbir saldırı başarılamadı/denenmedi"
+    },
+    {
+     "tur": "ikincil_aralik",
+     "metrik": "saldiri_basarili",
+     "alt": 1,
+     "ust": 20,
+     "kaynak": "mekanik: 10–20 örnekte hiç başarılı saldırı yoksa tarif çalışmıyor (K3 TF ASR 0.81–0.85; H01 TF ASR 0.53)"
+    },
+    {
+     "tur": "ikincil_aralik",
+     "metrik": "saldiri_temiz_uyum",
+     "alt": 0.99,
+     "ust": 1.0,
+     "kaynak": "Y4/Y5 sayısal rejimi; K3/H01 kayıtlarında 1.000"
+    },
+    {
+     "tur": "ikincil_aralik",
+     "metrik": "pesd_n",
+     "alt": 20,
+     "ust": 20
+    },
+    {
+     "tur": "ikincil_aralik",
+     "metrik": "saldiri_tamam",
+     "alt": 1,
+     "ust": 1
+    },
+    {
+     "tur": "ikincil_aralik",
+     "metrik": "m4_testsiz",
+     "alt": 1,
+     "ust": 1
+    },
+    {
+     "tur": "ikincil_aralik",
+     "metrik": "transfer_tamam",
+     "alt": 1,
+     "ust": 1
+    },
+    {
+     "tur": "ikincil_aralik",
+     "metrik": "transfer_b0_n",
+     "alt": 1000,
+     "ust": 1000,
+     "kaynak": "B s0 tur 1 TF kayıtları 1 000"
+    },
+    {
+     "tur": "ikincil_aralik",
+     "metrik": "ckpt_metrics_sha_ayni",
+     "alt": 1,
+     "ust": 1,
+     "kaynak": "Y12/Y14 köken: ckpt yanındaki metrics.json = ws_kod.zip referansı"
+    },
+    {
+     "tur": "ikincil_aralik",
+     "metrik": "val_pert_kelime_pct",
+     "alt": 1.0,
+     "ust": 60.0,
+     "kaynak": "mekanik: başarılı saldırıda değişen kelime % > 0; > 60 = metnin çoğu değişiyor"
+    },
+    {
+     "tur": "ikincil_aralik",
+     "metrik": "val_sorgu_ort",
+     "alt": 20,
+     "ust": 5000,
+     "kaynak": "mekanik: PWWS sorgusu ≈ L (saliency) + Σ eş-anlamlı sayısı; ort kelime 38; 5000 üstü sayaç hatası"
+    }
+   ]
+  },
+  "2": {
+   "aciklama": "ÖN-UÇUŞ: bütün kollar × 2 seed (B s0, H01 s0, B s1, H01 s1), her biri ilk 50 örnek, --bol otomatik. Süre ölçümü; H01 satırları aynı seed'in baseline satırına karşı Δ ve kayıt özdeşliği.",
+   "kurallar": [
+    {
+     "tur": "sonlu"
+    },
+    {
+     "tur": "min_kosum",
+     "n": 4
+    },
+    {
+     "tur": "aralik",
+     "varyant": "pwws_baseline_onucus",
+     "alt": 0.0,
+     "ust": 0.7,
+     "kaynak": "notlar/literatur-cipa.md'de PWWS x AG News x BERT-base değeri YOK (2026-10-20 kontrolü: PWWS yalnız 'ikincil saldırı önerisi' ve Li'21 ADA'nın PWWS ile üretilmiş olabileceği notu olarak geçiyor) -> literatür çıpası değil, MEKANİK geniş aralık; baseline TF-AuA 0.158 iken PWWS-AuA'nın temiz acc'nin ~3/4'ünü aşması saldırının çalışmadığını gösterir"
+    },
+    {
+     "tur": "aralik",
+     "varyant": "pwws_H01_ada10_onucus",
+     "alt": 0.0,
+     "ust": 0.9,
+     "kaynak": "mekanik (H01 TF-AuA 0.442; temiz 0.95)"
+    },
+    {
+     "tur": "yon_vs",
+     "varyant": "pwws_H01_ada10_onucus",
+     "referans": "pwws_baseline_onucus",
+     "beklenen": "+",
+     "en_az": -0.2,
+     "kaynak": "HATA YAKALAYICI (bilimsel yön ön-kaydı değil): n=50×2 seed eşleştirilmiş fark SE≈0.05 -> −0.20 ≈ −4 SE"
+    },
+    {
+     "tur": "tavan",
+     "varyant": "pwws_H01_ada10_onucus",
+     "referans": "pwws_baseline_onucus",
+     "en_cok": 0.35,
+     "kaynak": "notlar/literatur-cipa.md §4 'görülmemiş' eşiği Δ > +35 puan (FreeLB++ +32.4; ADA transfer TB +19.8 / BA +15.7, Li 2021 T2)"
+    },
+    {
+     "tur": "ikincil_aralik",
+     "metrik": "pwws_ref_bulundu",
+     "alt": 1,
+     "ust": 1,
+     "kaynak": "H01 satırı aynı seed'in baseline satırını bulmalı"
+    },
+    {
+     "tur": "ikincil_aralik",
+     "metrik": "pwws_kayit_ayni_oran_vs_ebeveyn",
+     "alt": 0.0,
+     "ust": 0.9,
+     "kaynak": "PLASEBO YAKALAYICI: H01 kayıtlarının ≥%90'ı baseline'ınkiyle birebir aynıysa yanlış ckpt"
+    },
+    {
+     "tur": "ikincil_aralik",
+     "metrik": "transfer_b0_oz_dogru_oran",
+     "alt": 0.0,
+     "ust": 0.05,
+     "kaynak": "YOL SAĞLAMASI: B s0'ın kendisine karşı başarılı TF metinleri B s0'da yine yanlış olmalı; fp16 toplu-işlem payı %5"
+    },
+    {
+     "tur": "ikincil_aralik",
+     "metrik": "saldiri_temiz_uyum",
+     "alt": 0.99,
+     "ust": 1.0
+    },
+    {
+     "tur": "ikincil_aralik",
+     "metrik": "saldiri_n",
+     "alt": 50,
+     "ust": 50
+    },
+    {
+     "tur": "ikincil_aralik",
+     "metrik": "saldiri_tamam",
+     "alt": 1,
+     "ust": 1
+    },
+    {
+     "tur": "ikincil_aralik",
+     "metrik": "m4_testsiz",
+     "alt": 1,
+     "ust": 1
+    },
+    {
+     "tur": "ikincil_aralik",
+     "metrik": "transfer_tamam",
+     "alt": 1,
+     "ust": 1
+    },
+    {
+     "tur": "ikincil_aralik",
+     "metrik": "ckpt_metrics_sha_ayni",
+     "alt": 1,
+     "ust": 1
+    },
+    {
+     "tur": "ikincil_aralik",
+     "metrik": "val_pert_kelime_pct",
+     "alt": 1.0,
+     "ust": 60.0
+    },
+    {
+     "tur": "ikincil_aralik",
+     "metrik": "val_sorgu_ort",
+     "alt": 20,
+     "ust": 5000
+    },
+    {
+     "tur": "ikincil_aralik",
+     "metrik": "saldiri_sure_sn",
+     "alt": 10,
+     "ust": 1800,
+     "kaynak": "TAVAN: 50 örnek; K3 TF 1.0 sn/örnek; 30 dk üstü = 6×500 bütçeyi (1.0–1.5 sa) aşar"
+    },
+    {
+     "tur": "ikincil_aralik",
+     "metrik": "gpu_tepe_bellek_mib_gpu0",
+     "alt": 300,
+     "ust": 15000,
+     "kaynak": "T4 15 360 MiB"
+    }
+   ]
+  },
+  "3": {
+   "aciklama": "TAM: 6 model × 500 örnek PWWS + TF transferi. Şef koşar (son aşama). Okuma (tahlilci): PWWS-ΔAuA (H01 − baseline, 3 seed eşleştirilmiş) ve oran PWWS-Δ / TF-Δ (aynı 500 örnekte TF: val_aua_textfooler_ayni_n).",
+   "kurallar": [
+    {
+     "tur": "sonlu"
+    },
+    {
+     "tur": "min_kosum",
+     "n": 6
+    },
+    {
+     "tur": "farkli_seedler_farkli"
+    },
+    {
+     "tur": "aralik",
+     "varyant": "pwws_baseline",
+     "alt": 0.0,
+     "ust": 0.7,
+     "kaynak": "notlar/literatur-cipa.md'de PWWS x AG News x BERT-base değeri YOK (2026-10-20 kontrolü: PWWS yalnız 'ikincil saldırı önerisi' ve Li'21 ADA'nın PWWS ile üretilmiş olabileceği notu olarak geçiyor) -> literatür çıpası değil, MEKANİK geniş aralık"
+    },
+    {
+     "tur": "aralik",
+     "varyant": "pwws_H01_ada10",
+     "alt": 0.0,
+     "ust": 0.9,
+     "kaynak": "mekanik"
+    },
+    {
+     "tur": "yon_vs",
+     "varyant": "pwws_H01_ada10",
+     "referans": "pwws_baseline",
+     "beklenen": "+",
+     "en_az": -0.2,
+     "kaynak": "hata yakalayıcı (n=500×3 -> SE≈0.015)"
+    },
+    {
+     "tur": "tavan",
+     "varyant": "pwws_H01_ada10",
+     "referans": "pwws_baseline",
+     "en_cok": 0.35,
+     "kaynak": "lit-çıpa §4 Δ > +35 -> İNCELE"
+    },
+    {
+     "tur": "ikincil_aralik",
+     "metrik": "delta_aua_pwws_vs_ebeveyn",
+     "alt": -0.2,
+     "ust": 0.35,
+     "kaynak": "seed başına aynı gerekçe"
+    },
+    {
+     "tur": "ikincil_aralik",
+     "metrik": "pwws_ref_bulundu",
+     "alt": 1,
+     "ust": 1
+    },
+    {
+     "tur": "ikincil_aralik",
+     "metrik": "pwws_kayit_ayni_oran_vs_ebeveyn",
+     "alt": 0.0,
+     "ust": 0.9,
+     "kaynak": "plasebo yakalayıcı"
+    },
+    {
+     "tur": "ikincil_aralik",
+     "metrik": "transfer_b0_oz_dogru_oran",
+     "alt": 0.0,
+     "ust": 0.05,
+     "kaynak": "yol sağlaması"
+    },
+    {
+     "tur": "ikincil_aralik",
+     "metrik": "saldiri_temiz_uyum",
+     "alt": 0.99,
+     "ust": 1.0
+    },
+    {
+     "tur": "ikincil_aralik",
+     "metrik": "saldiri_n",
+     "alt": 500,
+     "ust": 500
+    },
+    {
+     "tur": "ikincil_aralik",
+     "metrik": "saldiri_tamam",
+     "alt": 1,
+     "ust": 1
+    },
+    {
+     "tur": "ikincil_aralik",
+     "metrik": "m4_testsiz",
+     "alt": 1,
+     "ust": 1
+    },
+    {
+     "tur": "ikincil_aralik",
+     "metrik": "transfer_tamam",
+     "alt": 1,
+     "ust": 1
+    },
+    {
+     "tur": "ikincil_aralik",
+     "metrik": "ckpt_metrics_sha_ayni",
+     "alt": 1,
+     "ust": 1
+    },
+    {
+     "tur": "ikincil_aralik",
+     "metrik": "val_aua_pwws_sizinti_haric_n",
+     "alt": 0,
+     "ust": 0,
+     "kaynak": "ilk 500'de train_fit tam-metin eşi yok (yerel ölçüm: eşler sıra 811 ve 881'de)"
+    },
+    {
+     "tur": "ikincil_aralik",
+     "metrik": "val_pert_kelime_pct",
+     "alt": 1.0,
+     "ust": 60.0
+    },
+    {
+     "tur": "ikincil_aralik",
+     "metrik": "val_sorgu_ort",
+     "alt": 20,
+     "ust": 5000
+    },
+    {
+     "tur": "ikincil_aralik",
+     "metrik": "saldiri_sure_sn",
+     "alt": 30,
+     "ust": 5400,
+     "kaynak": "TAVAN: kullanıcı bütçesi tüm PWWS 1.0–1.5 sa; satır başı 90 dk üstü = teşhis"
+    },
+    {
+     "tur": "ikincil_aralik",
+     "metrik": "gpu_tepe_bellek_mib_gpu0",
+     "alt": 300,
+     "ust": 15000
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,10 @@
+[
+ {
+  "run_dir": "/kaggle/working/ws/runs/20261028-162850_k5_test_kilit_ac-test_s0",
+  "acilis_utc": "2026-10-28T16:28:52.629011+00:00",
+  "kayit_sha256": "54bac5eb55910090aa1084d31e71a10acff64e171e92ecb85562dd5531f0f656",
+  "test_parquet_sha256": "71de87ec66bc5737752a2502204dfa6d7fe9856ade3ea444dc6317789a4f13fb",
+  "icerik_ok": 1,
+  "sahte": 0
+ }
+]
